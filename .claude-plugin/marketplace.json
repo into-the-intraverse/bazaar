@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "atomic-wiki",
-      "description": "Ingest -> atoms -> compile -> wiki -> query pipeline with automated lint maintenance",
+      "description": "Ingest -> atoms -> factcheck -> compile -> wiki -> query pipeline with automated lint maintenance",
       "source": "./plugins/atomic-wiki"
     },
     {

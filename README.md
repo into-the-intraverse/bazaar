@@ -18,7 +18,7 @@ Then install individual plugins:
 
 | Plugin | Description |
 |---|---|
-| `atomic-wiki` | Ingest -> atoms -> compile -> wiki -> query pipeline with automated lint maintenance |
+| `atomic-wiki` | Ingest -> atoms -> factcheck -> compile -> wiki -> query pipeline with automated lint maintenance |
 | `context7` | Upstash Context7 — pull version-specific docs and code examples from source repositories into LLM context |
 | `database-skills` | PlanetScale database skills — MySQL, Postgres, Vitess, and Neki schema design, query tuning, replication, and operations |
 | `googleworkspace` | Google Workspace CLI skills — Calendar, Drive, Docs, Sheets, Chat, Gmail, Classroom, Admin Reports (95 skills) |
