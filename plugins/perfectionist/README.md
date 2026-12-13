@@ -13,12 +13,6 @@ Optimizes for **agent reliability per unit of always-on context**, not for the s
 
 ## Quick Start
 
-### Claude Code — plugin (recommended)
-
-```bash
-/plugin install into-the-intraverse/claude-perfectionist
-```
-
 ### Claude Code — via marketplace
 
 If you have the [bazaar](https://github.com/into-the-intraverse/bazaar) marketplace:

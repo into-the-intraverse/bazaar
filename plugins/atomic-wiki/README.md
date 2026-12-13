@@ -7,14 +7,14 @@ atomic-wiki is a Claude Code plugin that runs a structured knowledge pipeline: r
 ## Install
 
 ```
-/plugin marketplace add D:/code/llm-atomic-wiki   # local path, or the GitHub URL once pushed
-/plugin install atomic-wiki@atomic-wiki
+/plugin marketplace add into-the-intraverse/bazaar
+/plugin install atomic-wiki@bazaar
 ```
 
 During development, load the plugin without installing it by pointing Claude Code at the plugin directory:
 
 ```
-claude --plugin-dir D:/code/llm-atomic-wiki
+claude --plugin-dir plugins/atomic-wiki   # from a clone of bazaar
 ```
 
 ---
