@@ -4,12 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-claude-perfectionist is a Claude Code skill that audits and optimizes instruction harnesses (CLAUDE.md files, rules, hooks, settings, MCP config, etc.). It is pure markdown and JSON — no build system, no runtime dependencies, no tests, no linting.
+perfectionist is a Claude Code skill that audits and optimizes instruction harnesses (CLAUDE.md files, rules, hooks, settings, MCP config, etc.). It is pure markdown and JSON — no build system, no runtime dependencies, no tests, no linting.
 
 ## Structure
 
-- `skills/claude-perfectionist/SKILL.md` — the entire skill logic. This is the control plane and must stay under 500 lines (enforced by a PostToolUse hook in `.claude/settings.json`: warning at 450, block at 500).
-- `skills/claude-perfectionist/references/` — detail files loaded on demand by the skill, not always-on:
+- `skills/perfectionist/SKILL.md` — the entire skill logic. This is the control plane and must stay under 500 lines (enforced by a PostToolUse hook in `.claude/settings.json`: warning at 450, block at 500).
+- `skills/perfectionist/references/` — detail files loaded on demand by the skill, not always-on:
   - `finding-model.md` — optional finding fields, tags, worked examples
   - `examples.md` — annotated before/after harness examples
   - `report-schema.json` — JSON Schema for machine-readable output

@@ -2,7 +2,7 @@
 $payload = [Console]::In.ReadToEnd() | ConvertFrom-Json
 $path = $payload.tool_input.file_path
 if (-not $path) { exit 0 }
-if ($path -notmatch 'skills[\\/]claude-perfectionist[\\/]SKILL\.md$') { exit 0 }
+if ($path -notmatch 'skills[\\/]perfectionist[\\/]SKILL\.md$') { exit 0 }
 if (-not (Test-Path $path)) { exit 0 }
 
 $lines = (Get-Content $path).Count

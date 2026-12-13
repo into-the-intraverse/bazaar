@@ -3,7 +3,7 @@ description: Audit and optimize the Claude Code instruction harness (CLAUDE.md, 
 argument-hint: "[audit|propose|apply] [--json] [path]"
 ---
 
-Use the claude-perfectionist skill to audit this repository's instruction harness.
+Use the perfectionist skill to audit this repository's instruction harness.
 
 Arguments: $ARGUMENTS
 

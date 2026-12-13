@@ -1,4 +1,4 @@
-# claude-perfectionist
+# perfectionist
 
 A Claude Code skill that audits and optimizes instruction harnesses — root `CLAUDE.md`, rules, skills, hooks, settings, MCP config, and canonical docs.
 
@@ -25,14 +25,14 @@ If you have the [bazaar](https://github.com/into-the-intraverse/bazaar) marketpl
 
 ```bash
 /plugin marketplace add into-the-intraverse/bazaar
-/plugin install claude-perfectionist@bazaar
+/plugin install perfectionist@bazaar
 ```
 
 ### Claude Code — manual (personal)
 
 ```bash
-git clone https://github.com/into-the-intraverse/claude-perfectionist.git
-cp -r claude-perfectionist/skills/claude-perfectionist ~/.claude/skills/claude-perfectionist
+git clone https://github.com/into-the-intraverse/bazaar.git
+cp -r bazaar/plugins/perfectionist/skills/perfectionist ~/.claude/skills/perfectionist
 ```
 
 After installing, ask Claude:
@@ -110,7 +110,7 @@ Or use the slash command with an explicit mode: `/perfectionist audit`, `/perfec
 commands/
 └── perfectionist.md                  # /perfectionist slash command
 skills/
-└── claude-perfectionist/
+└── perfectionist/
     ├── SKILL.md                      # Core skill (control plane, under 500 lines)
     └── references/
         ├── finding-model.md          # Optional finding fields, tags, worked examples

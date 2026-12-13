@@ -17,10 +17,7 @@
     {
       "name": "perfectionist",
       "description": "Audit and improve Claude Code instruction harnesses — CLAUDE.md, rules, hooks, skills, settings, MCP config",
-      "source": {
-        "source": "github",
-        "repo": "into-the-intraverse/claude-perfectionist"
-      }
+      "source": "./plugins/perfectionist"
     },
     {
       "name": "youread",
