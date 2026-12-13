@@ -15,7 +15,7 @@ Optimizes for **agent reliability per unit of always-on context**, not for the s
 
 ### Claude Code — via marketplace
 
-If you have the [bazaar](https://github.com/into-the-intraverse/bazaar) marketplace:
+Install from the [bazaar](https://github.com/into-the-intraverse/bazaar) marketplace:
 
 ```bash
 /plugin marketplace add into-the-intraverse/bazaar

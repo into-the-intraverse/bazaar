@@ -11,7 +11,7 @@ Bazaar is a personal Claude Code plugin marketplace. The owner's own plugins liv
 - `.claude-plugin/marketplace.json` — the catalog; lists all plugins with their sources (an inline path or a GitHub repo)
 - `plugins/` — the owner's own plugins, bundled inline in this repo
 - `tools/sync_readme.py` — regenerates the README plugin table from the catalog
-- `tools/validate_marketplace.py` — deep check: clones every source and verifies it is installable
+- `tools/validate_marketplace.py` — deep check: clones every external source, checks inline ones on disk, and verifies each is installable
 
 ## Adding a plugin
 
@@ -19,7 +19,7 @@ Bazaar is a personal Claude Code plugin marketplace. The owner's own plugins liv
 2. Repo without `.claude-plugin/plugin.json` (bare skills): add `"strict": false` and, if the skills aren't at a default location (`skills/` dir or root `SKILL.md`), point `"skills"` at the skill directories.
 3. Own plugin (inline): create `plugins/<name>/.claude-plugin/plugin.json` and `plugins/<name>/skills/<name>/SKILL.md`, then add a `"source": "./plugins/<name>"` entry
 
-Then run `uv run python tools/validate_marketplace.py` to verify installability (clones all sources; needs network).
+Then run `uv run python tools/validate_marketplace.py` to verify installability (clones all external sources; needs network).
 
 ## Hooks
 
