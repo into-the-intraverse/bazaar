@@ -13,12 +13,12 @@
     },
     {
       "name": "perfectionist",
-      "description": "Audit and improve Claude Code instruction harnesses — CLAUDE.md, rules, hooks, skills, settings, MCP config",
+      "description": "Audit and optimize Claude Code instruction harnesses — CLAUDE.md, rules, hooks, skills, settings, MCP config. Produces graded reports with actionable findings.",
       "source": "./plugins/perfectionist"
     },
     {
       "name": "youread",
-      "description": "Extract YouTube content — subtitles plus on-screen slides, figures, and paper citations — into Markdown source notes for a wiki",
+      "description": "Extract YouTube content — subtitles plus on-screen slides, figures, and the papers/citations shown — into Markdown source notes for a wiki. Subtitles need only uv; visual capture also uses yt-dlp + ffmpeg.",
       "source": "./plugins/youread"
     },
     {
@@ -118,7 +118,7 @@
     },
     {
       "name": "grill",
-      "description": "Idea interrogation that ends in a document — grill-style interview with one question at a time, decisions recorded as they land, final ADR/design doc for the knowledge base",
+      "description": "Idea interrogation that ends in a document — one question at a time, each with a recommendation; decisions recorded as they land; final ADR/design doc ready to commit or feed to a wiki",
       "source": "./plugins/grill"
     },
     {

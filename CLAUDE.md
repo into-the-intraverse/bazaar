@@ -23,9 +23,14 @@ Then run `uv run python tools/validate_marketplace.py` to verify installability 
 
 ## Hooks
 
-Git hooks live in `hooks/` (tracked) and are activated via `core.hooksPath`. The pre-commit hook runs `claude plugin validate` (offline schema check) and `tools/sync_readme.py` to regenerate the plugin table in README.md from marketplace.json and inline plugins.
+The pre-commit hook is registered in git config, not as a hook file. It runs `tools/pre_commit.sh`: `claude plugin validate` (offline schema check) and `tools/sync_readme.py` to regenerate the plugin table in README.md from marketplace.json and inline plugins.
 
-After cloning, run: `git config core.hooksPath hooks`
+After cloning, run:
+
+```
+git config hook.bazaar-precommit.event pre-commit
+git config hook.bazaar-precommit.command 'bash "$(git rev-parse --show-toplevel)/tools/pre_commit.sh"'
+```
 
 ## Key constraint
 

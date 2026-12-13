@@ -15,7 +15,7 @@ if command -v claude >/dev/null 2>&1; then
   claude plugin validate "$REPO_ROOT"
 fi
 
-python3 "$REPO_ROOT/tools/sync_readme.py" "$MARKETPLACE" "$README" "$REPO_ROOT"
+uv run python "$REPO_ROOT/tools/sync_readme.py" "$MARKETPLACE" "$README" "$REPO_ROOT"
 
 # If README changed, stage it
 if ! git diff --quiet "$README" 2>/dev/null; then
