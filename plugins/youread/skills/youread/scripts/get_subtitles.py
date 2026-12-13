@@ -1,20 +1,31 @@
-#!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.12"
+# dependencies = []
+# ///
 """
 Extract subtitles from a YouTube video using only the standard library.
 No API keys or external packages required.
 
 Usage:
-    python get_subtitles.py <youtube_url_or_video_id> [--lang CODE]
+    uv run get_subtitles.py <youtube_url_or_video_id> [--lang en,ru] [--out FILE]
 
-Output: timestamped subtitle lines to stdout.
+--lang: subtitle languages in order of preference, comma-separated. The first one the video has
+wins, a manual track before an auto-generated one. With none of them (or no --lang), the first
+manual track of any language wins, else the first track; stderr then carries a warning.
+--out: write the subtitles to FILE, UTF-8 with LF line endings, instead of to stdout.
+
+Output: timestamped subtitle lines, "[MM:SS] text".
+stderr: the metadata header (# Title:, # Channel:, # Duration:, # Subtitles:) or an error.
 Exit code 1 + message to stderr if subtitles are unavailable.
 """
 
+import argparse
 import json
 import re
 import sys
 import urllib.request
 import urllib.error
+from pathlib import Path
 
 
 def extract_video_id(url_or_id):
@@ -92,20 +103,35 @@ def video_metadata(player):
     }
 
 
-def pick_track(tracks, preferred_lang=None):
-    """Pick the best subtitle track: prefer manual over ASR, optionally filter by language."""
+def languages(value):
+    """The --lang value as a list of lowercase codes, in the order given."""
+    return [code.strip().lower() for code in value.split(",") if code.strip()]
+
+
+def speaks(track, lang):
+    """True when the track is in `lang`: the same code, or a regional variant such as en-US."""
+    code = track.get("languageCode", "").lower()
+    return code == lang or code.startswith(lang + "-")
+
+
+def manual_first(tracks):
+    """The first manual track (no kind=asr), else the first auto-generated one."""
+    manual = [t for t in tracks if t.get("kind") != "asr"]
+    return manual[0] if manual else tracks[0]
+
+
+def pick_track(tracks, preferred=()):
+    """Pick the track of the first preferred language the video has; else any track.
+
+    Returns (track, matched): matched is False when no preferred language was available.
+    """
     if not tracks:
-        return None
-
-    candidates = tracks
-    if preferred_lang:
-        lang_matches = [t for t in tracks if t.get("languageCode", "").startswith(preferred_lang)]
-        if lang_matches:
-            candidates = lang_matches
-
-    # Prefer manual (no kind=asr) over auto-generated
-    manual = [t for t in candidates if t.get("kind") != "asr"]
-    return manual[0] if manual else candidates[0]
+        return None, False
+    for lang in preferred:
+        found = [t for t in tracks if speaks(t, lang)]
+        if found:
+            return manual_first(found), True
+    return manual_first(tracks), not preferred
 
 
 def fetch_subtitles(track):
@@ -134,22 +160,29 @@ def fetch_subtitles(track):
     return lines
 
 
-def main():
-    if len(sys.argv) < 2:
-        print("Usage: get_subtitles.py <youtube_url_or_video_id> [--lang CODE]", file=sys.stderr)
-        sys.exit(1)
+def parse_args(argv):
+    parser = argparse.ArgumentParser(description="Extract subtitles from a YouTube video.")
+    parser.add_argument("url", help="YouTube URL or video ID")
+    parser.add_argument(
+        "--lang",
+        type=languages,
+        default=[],
+        help="languages in order of preference, comma-separated, e.g. en,ru",
+    )
+    parser.add_argument("--out", type=Path, help="write the subtitles to this file (UTF-8)")
+    return parser.parse_args(argv)
 
-    url_or_id = sys.argv[1]
-    preferred_lang = None
-    if "--lang" in sys.argv:
-        idx = sys.argv.index("--lang")
-        if idx + 1 < len(sys.argv):
-            preferred_lang = sys.argv[idx + 1]
 
-    video_id = extract_video_id(url_or_id)
+def main(argv):
+    try:
+        args = parse_args(argv)
+    except SystemExit as stop:
+        return 1 if stop.code else 0
+
+    video_id = extract_video_id(args.url)
     if not video_id:
-        print(f"Error: could not extract video ID from '{url_or_id}'", file=sys.stderr)
-        sys.exit(1)
+        print(f"Error: could not extract video ID from '{args.url}'", file=sys.stderr)
+        return 1
 
     api_key = fetch_api_key(video_id)
     player = fetch_player(video_id, api_key)
@@ -166,20 +199,27 @@ def main():
 
     if not tracks:
         print("No subtitles available for this video.", file=sys.stderr)
-        sys.exit(1)
+        return 1
 
-    track = pick_track(tracks, preferred_lang)
-    if not track:
-        print(f"No subtitles found for language '{preferred_lang}'.", file=sys.stderr)
-        sys.exit(1)
-
+    track, matched = pick_track(tracks, args.lang)
     lang = track.get("languageCode", "unknown")
     kind = "auto-generated" if track.get("kind") == "asr" else "manual"
     print(f"# Subtitles: {lang} ({kind})", file=sys.stderr)
+    if not matched:
+        wanted = ", ".join(args.lang)
+        print(f"# Warning: no subtitles in {wanted}; took {lang} instead.", file=sys.stderr)
 
-    lines = fetch_subtitles(track)
-    print("\n".join(lines))
+    text = "\n".join(fetch_subtitles(track)) + "\n"
+    if args.out:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(text, encoding="utf-8", newline="\n")
+    else:
+        sys.stdout.write(text)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    # Titles and subtitles are not ASCII-only; a Windows pipe defaults to the ANSI code page.
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+    sys.exit(main(sys.argv[1:]))

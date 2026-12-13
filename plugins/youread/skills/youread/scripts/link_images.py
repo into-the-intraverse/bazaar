@@ -1,4 +1,7 @@
-#!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.12"
+# dependencies = []
+# ///
 """
 Weave curated keyframes into the transcript at their timestamps.
 
@@ -16,7 +19,7 @@ This anchors every image in its spoken context, so downstream readers
 images already referenced in the transcript are skipped.
 
 Usage:
-    python3 link_images.py <dest-folder>
+    uv run link_images.py <dest-folder>
 
 stderr: how many embeds were inserted / skipped. Exit 0 on success,
 1 when <dest>/transcript.md is missing.
@@ -91,4 +94,6 @@ def main():
 
 
 if __name__ == "__main__":
+    # The destination path is not ASCII-only; a Windows pipe defaults to the ANSI code page.
+    sys.stderr.reconfigure(encoding="utf-8")
     main()

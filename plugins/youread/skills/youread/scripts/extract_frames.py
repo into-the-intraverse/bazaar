@@ -1,4 +1,7 @@
-#!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.12"
+# dependencies = []
+# ///
 """
 Extract slide / figure keyframes from a YouTube video (or a local video file).
 
@@ -24,7 +27,7 @@ Pure orchestration of external CLI tools + stdlib. Requires ffmpeg on PATH
 (always) and yt-dlp on PATH (for URLs; a local file path skips it).
 
 Usage:
-    python3 extract_frames.py <youtube_url_or_id_or_local_file> --out DIR
+    uv run extract_frames.py <youtube_url_or_id_or_local_file> --out DIR
         [--max-height 720] [--sample 2] [--max-frames 120] [--fmt jpg|png]
 
 stdout: a JSON manifest:
@@ -64,6 +67,18 @@ This step needs yt-dlp and ffmpeg on PATH. Install them:
 Without them, youread still works in subtitle-only mode."""
 
 
+def tool_env():
+    """The environment for yt-dlp and ffmpeg, without this script's own Python settings.
+
+    `uv run` sets PYTHONHOME and VIRTUAL_ENV for this script. yt-dlp is often a Python program
+    itself, and with them it loads another Python's standard library and crashes.
+    """
+    env = dict(os.environ)
+    for name in ("PYTHONHOME", "UV_INTERNAL__PYTHONHOME", "VIRTUAL_ENV"):
+        env.pop(name, None)
+    return env
+
+
 def require_tools(need_ytdlp):
     import shutil
     tools = ["ffmpeg"] + (["yt-dlp"] if need_ytdlp else [])
@@ -83,7 +98,7 @@ def fetch_metadata(url):
     """Get video metadata via yt-dlp without downloading the stream."""
     proc = subprocess.run(
         ["yt-dlp", "--no-playlist", "--skip-download", "--dump-single-json", url],
-        capture_output=True, text=True,
+        capture_output=True, encoding="utf-8", errors="replace", env=tool_env(),
     )
     if proc.returncode != 0:
         print("yt-dlp could not read the video:", file=sys.stderr)
@@ -111,7 +126,7 @@ def local_metadata(path):
         proc = subprocess.run(
             ["ffprobe", "-v", "error", "-show_entries", "format=duration",
              "-of", "csv=p=0", path],
-            capture_output=True, text=True,
+            capture_output=True, encoding="utf-8", errors="replace", env=tool_env(),
         )
         if proc.returncode == 0 and proc.stdout.strip():
             dur = float(proc.stdout.strip())
@@ -138,7 +153,9 @@ def download_video(url, tmpdir, max_height):
     fmt = f"bv*[height<={max_height}]/b[height<={max_height}]/bv*/b"
     out_tmpl = os.path.join(tmpdir, "source.%(ext)s")
     cmd = ["yt-dlp", "--no-playlist", "-f", fmt, "-o", out_tmpl, url]
-    proc = subprocess.run(cmd, capture_output=True, text=True)
+    proc = subprocess.run(
+        cmd, capture_output=True, encoding="utf-8", errors="replace", env=tool_env()
+    )
     if proc.returncode != 0:
         print("yt-dlp failed to download the video stream:", file=sys.stderr)
         print(proc.stderr.strip(), file=sys.stderr)
@@ -156,7 +173,7 @@ def scan_video(video_path, sample_s):
         ["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", video_path,
          "-vf", f"fps=1/{sample_s},scale={GRID}:{GRID}:flags=area,format=gray",
          "-f", "rawvideo", "-"],
-        capture_output=True,
+        capture_output=True, env=tool_env(),
     )
     if proc.returncode != 0:
         print("ffmpeg failed while scanning the video:", file=sys.stderr)
@@ -256,7 +273,7 @@ def extract_full_frames(video_path, cands, out_dir, fmt):
             ["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin",
              "-ss", f"{k['t']:.3f}", "-i", video_path,
              "-frames:v", "1", "-q:v", "2", "-y", out],
-            capture_output=True, text=True,
+            capture_output=True, encoding="utf-8", errors="replace", env=tool_env(),
         )
         if proc.returncode != 0 or not os.path.exists(out):
             print(f"# Warning: failed to extract frame at t={k['t']:.1f}s; skipped.",
@@ -307,7 +324,8 @@ def main():
     manifest = {
         "video": meta,
         "frames": [
-            {"file": os.path.abspath(p), "t": round(k["t"], 2),
+            # Forward slashes: a backslash path breaks unquoted in Git Bash.
+            {"file": os.path.abspath(p).replace(os.sep, "/"), "t": round(k["t"], 2),
              "ts": fmt_ts(k["t"]), "dur": round(k["dur"], 1)}
             for p, k in pairs
         ],
@@ -317,4 +335,7 @@ def main():
 
 
 if __name__ == "__main__":
+    # Titles are not ASCII-only; a Windows pipe defaults to the ANSI code page.
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
     main()
