@@ -20,7 +20,7 @@ Not for checking atoms the user already wrote about a source — that is `/atomi
 1. **Read the source.** Treat `raw/` as read-only. Never write back into it.
 2. **Classify each segment.** Per segment, mark:
    - **extract** — contains a knowledge point, view, experience, or method that stands alone. Even out of original context, this segment has teaching or reference value.
-   - **skip** — pure social interaction, restating others' views, filler agreement, action items, pure emotion.
+   - **skip** — pure social interaction, restating others' views, filler agreement, action items, unannotated news restatement, time-sensitive ephemera, pure emotion.
    - **deferred** — potentially valuable but uncertain, or requires surrounding context to understand. Skip in the first pass; revisit after the full batch.
 3. **Extract atoms.** For each `extract` segment:
    - Search `atoms/` before writing — the same claim from a second source is a link, not a new atom. See **Existing atoms** below.
@@ -96,10 +96,13 @@ depth: beginner | intermediate | advanced
 source_type: post | reply | thread | transcript | article | note | screenshot | audio | video
 source_ids: ["<stable-id-or-url>"]
 reuse_score: high | medium | low
+confidence: high | medium | low
 tags: []
 version: 1
 ---
 ```
+
+Use exactly these fields. `source_ids` makes the atom auditable: an atom without it cannot be traced to its source. `confidence` is how well the claim holds up as far as you can tell from the source; `/atomic-wiki:factcheck` updates it after checking.
 
 ## Images in sources
 
@@ -119,24 +122,14 @@ An image belongs to the segment it appears in:
 
 `atoms/<branch>/<slug>.md` — all lowercase, hyphens only, 3–6 words. No date prefix. Slug must be unique within the branch and must match the `id:` field.
 
-## Constraints
-
-- One atom equals one claim.
-- A second source for a claim the wiki already holds extends that atom — it never creates a duplicate.
-- Nothing in the body restates the first line. If that leaves no body, the first line is the atom.
-- Use the frontmatter format above. Do not invent fields.
-- Preserve the author's voice. Personal knowledge base, not neutral encyclopedia.
-- Tag sources via `source_ids` — atoms without source attribution are not auditable.
-- An image that anchors a claim travels with its atom as a `../../raw/` embed — never copied,
-  never moved.
-- If a passage doesn't pass the "extract" bar (pure action items, unannotated news restatement, time-sensitive ephemera, pure emotion), skip it.
-
 ## After ingest
 
-- Surface to the user: how many atoms extracted, which branches received them, any deferred candidates, any segments that didn't fit existing branches.
-- Run the `/atomic-wiki:factcheck` pass over the freshly extracted atoms (verify claims, attach references) and present its per-atom report alongside the atom list.
-- The user reviews: they decide corrections, deferred candidates, and any new-branch approvals.
-- Commit only after the user approves the batch. The pre-commit hook will enforce `version: 1` on new atoms.
+1. Run the `/atomic-wiki:factcheck` pass over the freshly extracted atoms. It does not re-read the source you just extracted them from: it checks the claims that point outside it (named studies, third-party numbers, people, dates), attaches references, and applies its corrections to these atoms itself.
+2. Report to the user, in this order:
+   - what needs their decision: new-branch proposals, segments that fit no branch, deferred candidates;
+   - factcheck's findings on atoms that are wrong, imprecise or unverifiable, and the corrections it applied;
+   - how many atoms you extracted and which branches received them.
+3. The user reviews the batch. Commit only after they approve it. The pre-commit hook will enforce `version: 1` on new atoms.
 
 ## Branch-design criteria
 

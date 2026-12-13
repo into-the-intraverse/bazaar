@@ -3,6 +3,8 @@
 # Checks: ghost links, orphan pages, format violations, outdated markers, ghost image embeds,
 # missing summaries, compile debt.
 # Output: lint-report.md at repo root.
+# stop-hook.sh reads the last stdout line ("Lint complete: N errors, ...") and the "- " lines of the
+# error sections by name (Ghost Links, Format Violations, Ghost Image Embeds): keep them in step.
 
 ROOT="$(git -C "${CLAUDE_PROJECT_DIR:-$PWD}" rev-parse --show-toplevel 2>/dev/null)" || exit 0
 [ -d "$ROOT/wiki" ] || exit 0      # not a wiki project -> no-op silently

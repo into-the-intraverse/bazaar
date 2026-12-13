@@ -1,5 +1,6 @@
 #!/bin/bash
-# Verifies stop-hook.sh sends Claude back to compile once debt reaches the threshold, and only once per debt state.
+# Verifies stop-hook.sh sends Claude back to compile once debt reaches the threshold, and to fix lint errors,
+# each only once per state.
 set -u
 PLUGIN_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 HOOK="$PLUGIN_DIR/scripts/stop-hook.sh"
@@ -45,12 +46,48 @@ else
   echo "FAIL case5: $out"; fail=1
 fi
 
-# Case 6: not a wiki project -> no output, exit 0.
+# Case 6: not a wiki project -> no output, exit 0, no state written into its git directory.
 t6="$(mktemp -d)"; git -C "$t6" init -q; out="$(hook "$t6" "$IDLE")"; rc=$?
-if [ -z "$out" ] && [ $rc -eq 0 ]; then echo "PASS case6"; else echo "FAIL case6: $out rc=$rc"; fail=1; fi
+if [ -z "$out" ] && [ $rc -eq 0 ] && ! ls "$t6/.git" | grep -q '^atomic-wiki'; then
+  echo "PASS case6"
+else
+  echo "FAIL case6: $out rc=$rc"; fail=1
+fi
 
 # Case 7: the state file stays out of the work tree.
 if [ -z "$(git -C "$t2" status --porcelain -- . ':!atoms' ':!wiki' ':!lint-report.md')" ]; then echo "PASS case7"; else echo "FAIL case7"; fail=1; fi
 
-rm -rf "$t1" "$t2" "$t4" "$t5" "$t6"
+# Case 8: a lint error and no debt -> block about the error; the same errors do not block twice; a new one does.
+t8="$(project 1)"
+printf '# Auth\n\n> s\n\nSee [[mcp/missing]].\n\n---\n*Compiled from atoms: mcp/a1@1*\n' > "$t8/wiki/mcp/auth.md"
+out="$(hook "$t8" "$IDLE")"; again="$(hook "$t8" "$IDLE")"
+printf '# Transport\n\n> s\n\nSee [[mcp/gone]] and [[mcp/auth]].\n' > "$t8/wiki/mcp/transport.md"
+third="$(hook "$t8" "$IDLE")"
+if grep -q '"decision":"block"' <<<"$out" && grep -q '1 error' <<<"$out" && ! grep -q 'not compiled' <<<"$out" \
+  && [ -z "$again" ] && grep -q '"decision":"block"' <<<"$third" && grep -q '2 error' <<<"$third"; then
+  echo "PASS case8"
+else
+  echo "FAIL case8: $out / $again / $third"; fail=1
+fi
+
+# Case 9: lint errors and debt at the threshold -> one block that names both.
+t9="$(project 8)"; printf '# Auth\n\n> s\n\nSee [[mcp/missing]].\n' > "$t9/wiki/mcp/auth.md"
+out="$(hook "$t9" "$IDLE")"
+if [ "$(grep -o '"decision"' <<<"$out" | wc -l | tr -d ' ')" = 1 ] && grep -q 'error(s)' <<<"$out" && grep -q '8 atoms' <<<"$out"; then
+  echo "PASS case9"
+else
+  echo "FAIL case9: $out"; fail=1
+fi
+
+# Case 10: lint errors and a backlog too large for one pass -> block about the errors, message the user about the backlog.
+t10="$(project 41)"; printf '# Auth\n\n> s\n\nSee [[mcp/missing]].\n' > "$t10/wiki/mcp/auth.md"
+out="$(hook "$t10" "$IDLE")"
+if grep -q '"decision":"block"' <<<"$out" && grep -q '"reason":"[^"]*error(s)' <<<"$out" \
+  && grep -q '"systemMessage":"[^"]*41 atoms' <<<"$out"; then
+  echo "PASS case10"
+else
+  echo "FAIL case10: $out"; fail=1
+fi
+
+rm -rf "$t1" "$t2" "$t4" "$t5" "$t6" "$t8" "$t9" "$t10"
 exit $fail

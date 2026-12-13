@@ -45,10 +45,11 @@ Programmatic wiki health checks — deterministic, no LLM needed. Writes `lint-r
    - **Orphan pages** — wiki pages with zero incoming `[[ ]]` links (warning).
    - **Format violations** — first line not `# title`, path contains uppercase or underscore, page not under a branch subfolder (error).
    - **Outdated markers** — temporal patterns that need verification (warning).
+   - **Ghost image embeds** — `![...](path)` in atoms or wiki pages whose file does not exist (error).
    - **Missing summaries** — no `> summary` line under the title (warning).
    - **Compile debt** — the output of `debt.sh` (warning).
 
-**Invoked by:** `stop-hook.sh` (end of every turn) and by `/atomic-wiki:lint`.
+**Invoked by:** `stop-hook.sh` (end of every turn) and by `/atomic-wiki:lint`. Its last stdout line, `Lint complete: N errors, M warnings. Report: …`, is read by `stop-hook.sh`.
 
 **Tuning the outdated-marker regex:**
 
@@ -78,13 +79,13 @@ It reads each page's `*Compiled from atoms: id@version, ...*` footer; an entry w
 
 ## `stop-hook.sh`
 
-The plugin's `Stop` hook. It runs `lint.sh`, then counts the compile debt:
+The plugin's `Stop` hook. It runs `lint.sh`. When the lint reports errors, Claude does not stop: it is told to fix them and say what it fixed. Then the hook counts the compile debt:
 
 - under 8 lines: nothing more happens;
 - 8 to 40: Claude does not stop; it is told to run `/atomic-wiki:compile pending` and report;
 - over 40: you get a one-line message instead, and run the compile when you choose.
 
-It asks once per debt state (the last one is kept in the git directory, outside the work tree), so a list that a compile pass could not clear does not bring Claude back every turn. To change the two limits, edit `THRESHOLD` and `BULK` at the top of the script.
+When both apply, Claude gets one message that names both. It asks once per state, separately for the errors (the error lines of `lint-report.md`, from the Ghost Links, Format Violations and Ghost Image Embeds sections) and for the debt. The last state of each is kept in the git directory, outside the work tree, so errors or debt that a pass could not clear do not bring Claude back every turn. Outside a wiki project (no `wiki/` at the git root) it writes nothing. To change the two debt limits, edit `THRESHOLD` and `BULK` at the top of the script.
 
 ---
 

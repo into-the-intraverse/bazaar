@@ -18,12 +18,13 @@ Take a set of related atoms from `atoms/<branch>/` and produce a wiki page at `w
 
 1. **Pick the scope.** Either the user specifies the slug(s), or you propose a grouping: "these 5 atoms cluster around X, want me to compile them into `wiki/<branch>/<slug>.md`?"
 2. **Confirm slug naming.** Filename pattern: `wiki/<branch>/<topic-slug>.md`, all lowercase, hyphens only. The folder carries the branch name — **do not repeat the branch in the slug** (`wiki/mcp/auth.md`, not `wiki/mcp/mcp-auth.md`).
-3. **Synthesize.** Don't dump atoms one per section. Group by what a reader wants to understand. Write coherent prose. Preserve the original voice — wiki is opinionated knowledge, not encyclopedia.
-4. **Write the summary line.** Directly under the title: `> <one sentence>`. The sentence names what the page covers, in the terms someone would use when asking about it — e.g. `> How MCP servers authenticate clients: OAuth flow, token storage, refresh.` `gen-index.sh` copies it into `index.md`, and `/atomic-wiki:query` picks pages by it without opening them.
+3. **Synthesize.** Don't dump atoms one per section; a typical page holds 3–8 atoms. Group by what a reader wants to understand. Write coherent prose. Preserve the original voice — wiki is opinionated knowledge, not encyclopedia. Carry each atom's claim, its support and its limits. A note on how an atom was checked (a `Checked: confirmed …` paragraph, say) is not page content: when it names a limit that changes how the reader should take the claim, write that limit into the prose; otherwise leave it out.
+4. **Write the summary line.** Directly under the title, as the first non-blank line after it: `> <one sentence>`. The sentence names what the page covers, in the terms someone would use when asking about it — e.g. `> How MCP servers authenticate clients: OAuth flow, token storage, refresh.` `gen-index.sh` copies it into `index.md`, and `/atomic-wiki:query` picks pages by it without opening them.
 5. **Cross-reference.** First mention of a related concept links to its page: `[[branch/slug]]`. The path must equal an existing wiki page (relative to `wiki/`, no `.md`). Subsequent mentions in the same page don't repeat the link.
 6. **Carry image embeds.** When a source atom anchors its claim with an embedded image, carry the `![...](../../raw/...)` embed into the page next to the prose that uses it. Wiki pages sit at the same depth as atoms, so the path works verbatim. Don't repeat an image already embedded earlier on the same page.
 7. **Use temporal markers correctly.** Specific dates (`as of 2026-04`) or version numbers (`v3.5`). Avoid bare `currently` / `latest` / `now` in time-sensitive contexts.
-8. **Footer source list.** End with `*Compiled from atoms: branch/atom-a@2, branch/atom-b@1, ...*`: every atom the page was written from, each with the `version:` it had when you read it. `debt.sh` compares these with the atoms, so a missing atom or an old version shows up as compile debt.
+8. **Footer source list.** End with `*Compiled from atoms: branch/atom-a@2, branch/atom-b@1, ...*` on one line: every atom the page was written from, each with the `version:` it had when you read it. `debt.sh` compares these with the atoms, so a missing atom or an old version shows up as compile debt.
+9. **Check.** Run `bash "${CLAUDE_PLUGIN_ROOT}/scripts/debt.sh"`. No line may name an atom you compiled or a page you wrote: such a line means a footer misses an atom or carries an old version, so fix the footer or the page. If lines remain after two rounds of fixes, stop and tell the user which ones.
 
 ## Wiki page structure
 
@@ -70,9 +71,10 @@ Pending mode clears the compile debt without asking the user anything: no groupi
    Every atom on the list ends up in a footer. The length targets below do not apply in pending mode: a short page beats an atom nobody finds.
 3. **Touch only the pages the list names** and the new pages. Leave the rest of the wiki alone.
 4. **Update each footer** with every atom's current `version:`.
-5. **Check.** Run `debt.sh` again. It must print nothing. A line still there means a footer misses an atom or carries an old version: fix the footer or the page.
+5. **Check.** Run `debt.sh` again. It must print nothing. A line still there means a footer misses an atom or carries an old version: fix the footer or the page. If lines remain after two rounds of fixes, stop and put them in the report.
 6. **Report to the user**, in this order:
    - contradictions between atoms you met while compiling (atom ids and the two claims) — these need the user's decision; write both claims into the page as a disagreement and do not pick one;
+   - debt lines you could not clear;
    - atoms you placed in a page that fits them poorly (a missing topic or branch);
    - new pages (slug and summary line);
    - how many existing pages you updated.
@@ -93,24 +95,9 @@ When compiling multiple pages in parallel (multiple agents or one agent across m
 
 Without a slug lock, parallel agents will invent different filenames for overlapping content (`mcp-plus-skills.md` vs `mcp-plus-skills-architecture.md`).
 
-## Constraints
-
-- Group by topic, not one atom per page. Typical wiki page = 3–8 atoms.
-- Filename `wiki/<branch>/<topic-slug>.md`, all lowercase, hyphens only, no branch prefix in the slug.
-- First line must be `# title`; the first non-blank line after it is the `> summary` line.
-- Use `[[branch/slug]]` for cross-references. The path inside `[[ ]]` must equal an existing wiki page.
-- Image embeds keep the `../../raw/...` paths from their atoms; lint flags embeds whose file is missing.
-- Footer lists source atoms as `id@version`.
-
 ## After compile
 
-After writing or updating wiki pages, run:
-
-```bash
-bash "${CLAUDE_PLUGIN_ROOT}/scripts/gen-index.sh"
-```
-
-This regenerates `index.md` (belt-and-suspenders — the **atomic-wiki plugin** also ships a `PostToolUse` hook that rebuilds `index.md` when you write a `wiki/` file, and a `Stop` hook that runs the lint). Commit when ready.
+The plugin's `PostToolUse` hook rebuilds `index.md` whenever you write or edit a `wiki/` file with Write or Edit, and its `Stop` hook runs the lint. If you wrote pages another way (with Bash, say), run `bash "${CLAUDE_PLUGIN_ROOT}/scripts/gen-index.sh"` yourself. Commit when ready.
 
 If a wiki page is wrong because the underlying atom is wrong, fix the atom and recompile — never patch the wiki directly. The atom is truth; the wiki is a derived cache.
 

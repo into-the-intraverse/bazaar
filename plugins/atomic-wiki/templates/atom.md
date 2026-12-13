@@ -5,6 +5,7 @@ depth: intermediate
 source_type: post
 source_ids: ["<stable-id-or-url>"]
 reuse_score: medium
+confidence: medium
 tags: []
 version: 1
 ---

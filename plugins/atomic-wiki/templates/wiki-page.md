@@ -14,7 +14,7 @@ When you first mention a related concept that has its own page, link it: [[other
 
 ## Second section heading
 
-Continue. Natural transitions. Keep paragraphs tight — one period per paragraph if you can manage it; avoid run-on sentences.
+Continue. Natural transitions. Keep paragraphs tight; avoid run-on sentences.
 
 For temporal claims, use specific dates (as of 2026-04) or version numbers (v3.5). Avoid bare "current" / "latest" / "now" — lint will flag them.
 

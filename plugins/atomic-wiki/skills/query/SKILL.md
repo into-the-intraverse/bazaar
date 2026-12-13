@@ -14,8 +14,8 @@ Answer the user's question by reading `index.md`, loading only the relevant wiki
 
 ## Procedure
 
-1. **Read `index.md`.** This is the navigation layer — one table per branch: page slug, title, one-sentence summary. It is small; reading it costs little.
-2. **Locate relevant pages.** Pick 1–5 pages whose title or summary covers the topic. Err on the side of fewer pages — you can always load more.
+1. **Search `index.md`.** This is the navigation layer — one table per branch: page slug, title, one-sentence summary. Grep it for the question's terms first; read it whole only when the grep finds nothing useful.
+2. **Locate relevant pages.** Pick 1–5 pages whose title or summary covers the topic. Err on the side of fewer pages — you can always load more. No page covers it? Grep `atoms/` for the terms before answering that the wiki has nothing: atoms not yet compiled into a page are still in the knowledge base. Cite them by atom id.
 3. **Read the selected pages.** Follow `[[branch/slug]]` cross-references when one page points to another that's clearly relevant.
 4. **Synthesize the answer.** Cite which pages you drew from. Distinguish:
    - **"This is in the wiki"** — direct quote or close paraphrase from a page.
@@ -30,7 +30,7 @@ Answer the user's question by reading `index.md`, loading only the relevant wiki
 
 - **Do not load the entire wiki by default.** The whole point of `index.md` is to scope the read.
 - **Do not search `raw/`.** Raw is for `/atomic-wiki:ingest`, not for `/atomic-wiki:query`. If a page is missing knowledge that exists in raw, the answer is to run `/atomic-wiki:ingest`, not to bypass the wiki.
-- **Cite pages.** Every claim in the answer traces to a page slug, or is explicitly marked as synthesis.
+- **Cite pages.** Every claim in the answer traces to a page slug (or an atom id), or is explicitly marked as synthesis.
 - **Respect the wiki's stance.** If two pages disagree, surface the disagreement (and flag it as a candidate Lint finding) rather than picking one silently.
 
 ## After the query

@@ -1,6 +1,6 @@
 # Atomic Wiki — Schema for LLMs operating a wiki
 
-Formal spec — read it before touching anything. Mental model, file formats, lifecycle rules, what you must never do. The reasoning behind each choice lives in [METHODOLOGY.md](../METHODOLOGY.md).
+Reference spec: mental model, file formats, lifecycle rules, what you must never do. Each skill carries what its operation needs; read this for a field or rule a skill does not cover. The reasoning behind each choice lives in [METHODOLOGY.md](../METHODOLOGY.md).
 
 ---
 
@@ -37,6 +37,7 @@ depth: beginner | intermediate | advanced
 source_type: post | reply | thread | transcript | article | note | screenshot | audio | video
 source_ids: []
 reuse_score: high | medium | low
+confidence: high | medium | low
 tags: []
 version: 1
 ---
@@ -50,10 +51,9 @@ version: 1
 | `source_type` | Where the raw came from. Extend the enum if your sources differ. |
 | `source_ids` | Stable identifiers (URLs, paths, post IDs). Atoms without source attribution are not auditable. |
 | `reuse_score` | `high` = standalone-publishable, `medium` = needs companions, `low` = niche. |
+| `confidence` | How well the claim, as the atom now reads, holds up. Ingest sets it from the source; factcheck updates it: `high` = a source it opened confirms the claim, `medium` = partly confirmed or nothing could check it, `low` = a source contradicts it and no correction replaced it. |
 | `tags` | Cross-cutting concerns. Used to surface related atoms across branches. |
 | `version` | Integer, starts at `1`. Bump by 1 every time the body changes beyond pure whitespace. The pre-commit hook enforces this. |
-
-Optional fields you may add: `confidence` (high/medium/low).
 
 Dates are deliberately **not** in frontmatter. Git tracks creation (`git log --diff-filter=A --follow -- <file>`) and last-modified (`git log -1`). Obsidian Dataview can query `file.ctime` / `file.mtime` directly.
 
@@ -224,7 +224,7 @@ The five operations are skills provided by the **atomic-wiki** plugin, invoked a
 | `/atomic-wiki:ingest` | new material in `raw/` | classify segments, extract atoms into the matching branch |
 | `/atomic-wiki:factcheck` | user-written or freshly extracted atoms, before commit | verify claims against sources, attach found references, propose corrections |
 | `/atomic-wiki:compile` | new or changed atoms | group atoms into a wiki page (typical = 3–8 atoms per page) |
-| `/atomic-wiki:lint` | periodic or pre-commit | programmatic check + LLM semantic check |
+| `/atomic-wiki:lint` | periodic, or after a large compile pass | programmatic check + LLM semantic check of the wiki pages |
 | `/atomic-wiki:query` | answering a question | read `index.md`, load relevant pages, answer |
 
 Read the corresponding skill's `SKILL.md` in the plugin when running each.
@@ -235,7 +235,7 @@ Read the corresponding skill's `SKILL.md` in the plugin when running each.
 
 The **atomic-wiki** plugin ships two hooks that handle this automatically:
 - `PostToolUse` on Write/Edit of `wiki/**/*.md` runs `gen-index.sh`.
-- `Stop` at end of turn runs `lint.sh`, then sends Claude back to run `/atomic-wiki:compile pending` once 8 or more atoms wait for a page (`stop-hook.sh`). Above 40 it only tells you, because that is too much for the end of a turn.
+- `Stop` at end of turn runs `lint.sh` (`stop-hook.sh`). When the lint finds errors, it sends Claude back to fix them. Once 8 or more atoms wait for a page, it sends Claude back to run `/atomic-wiki:compile pending`; above 40 it only tells you, because that is too much for the end of a turn. Each problem is raised once: the same errors or the same debt do not bring Claude back again.
 
 If you're driving the repo without Claude Code, run them yourself:
 
@@ -309,6 +309,14 @@ Document any deviation — rules and scripts are coupled, divergence without doc
 
 ---
 
-## When in doubt
+## What needs the user
 
-Defer to the user. This repo represents their knowledge, organized to their standards. Your job is to operate the pipeline reliably, not to make judgment calls about what their knowledge should look like. If something feels ambiguous, surface it instead of guessing.
+This repo holds the user's knowledge, organized to their standards. Ask the user before you:
+
+- create, merge or split a branch;
+- change the wording of atoms the user wrote (corrections to atoms extracted in this session are yours to apply and list);
+- write a query's synthesis back into atoms;
+- pick a side when atoms contradict each other (write both claims into the page and flag the disagreement);
+- commit.
+
+The rest of operating the pipeline is yours to judge: which segments to extract, how to group atoms into pages, slug names, where pending mode places an atom, which pages a lint pass reads. Check in only when two readings of a request would lead to materially different work.

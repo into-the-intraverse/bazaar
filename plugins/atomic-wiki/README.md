@@ -36,7 +36,7 @@ After that, the five pipeline skills are available in any Claude Code session op
 | `/atomic-wiki:ingest` | Classify segments of a raw source and extract atoms into the matching branch |
 | `/atomic-wiki:factcheck` | Verify atoms' claims against sources, attach found references, propose corrections for factual errors |
 | `/atomic-wiki:compile` | Group atoms from a branch into a coherent wiki page |
-| `/atomic-wiki:lint` | Programmatic checks + LLM semantic review of atoms and wiki pages |
+| `/atomic-wiki:lint` | Programmatic checks + LLM semantic review of the wiki pages |
 | `/atomic-wiki:query` | Read `index.md`, load relevant pages, answer a question from the wiki |
 
 ---
@@ -46,7 +46,7 @@ After that, the five pipeline skills are available in any Claude Code session op
 Two plugin hooks run automatically in any wiki project:
 
 - **PostToolUse on `wiki/**/*.md` writes** — reruns `scripts/gen-index.sh` to keep `index.md` fresh.
-- **Stop (end of turn)** — reruns `scripts/lint.sh` for the fast programmatic lint pass. Once 8 or more atoms wait for a wiki page, Claude does not stop: it runs `/atomic-wiki:compile pending` and reports what it compiled. Above 40 you get a one-line message instead and run the compile when you choose.
+- **Stop (end of turn)** — reruns `scripts/lint.sh` for the fast programmatic lint pass. When the lint finds errors (broken `[[links]]`, format violations, missing image files), Claude does not stop: it fixes them and tells you what it fixed. Once 8 or more atoms wait for a wiki page, Claude does not stop either: it runs `/atomic-wiki:compile pending` and reports what it compiled. Above 40 you get a one-line message instead and run the compile when you choose. Each problem is raised once, so errors or debt that a pass could not clear do not bring Claude back every turn.
 
 Both hooks no-op when the current working directory is not a wiki project (i.e., when `wiki/` does not exist at the repo root).
 
