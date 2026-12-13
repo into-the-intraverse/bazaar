@@ -5,7 +5,7 @@ disable-model-invocation: true
 argument-hint: "[audit|propose|apply] [--json] [path]"
 ---
 
-# Claude Perfectionist
+# Perfectionist
 
 ## Overview
 

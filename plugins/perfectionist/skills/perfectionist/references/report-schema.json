@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "claude perfectionist report",
+  "title": "perfectionist report",
   "type": "object",
   "required": ["mode", "overall_grade", "summary", "harness_map", "findings"],
   "properties": {
