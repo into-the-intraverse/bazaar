@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>uptoclaude: disagreements</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --text: #1d1d1f; --muted: #5c5c66; --bg: #ffffff; --card: #f5f5f7; --line: #d9d9de;
+    --link: #0b57d0; --revised: #7a4d00; --removed: #a1261b; --open: #1f5fa8; --proposed: #6a3d9a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --text: #e8e8ea; --muted: #a3a3ad; --bg: #16161a; --card: #202026; --line: #3a3a42;
+      --link: #8ab4f8; --revised: #f0b35a; --removed: #ff8a7a; --open: #8cc1ff; --proposed: #c9a7f5;
+    }
+  }
+  body {
+    margin: 0 auto; max-width: 52rem; padding: 1.5rem 1rem 3rem;
+    font: 16px/1.5 system-ui, sans-serif; color: var(--text); background: var(--bg);
+  }
+  h1 { font-size: 1.5rem; margin: 0 0 0.5rem; }
+  h2 { font-size: 1.1rem; margin: 2rem 0 0.5rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--line); }
+  p { margin: 0.35rem 0; }
+  .muted { color: var(--muted); }
+  .bar { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; margin: 1rem 0; }
+  article { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 0.75rem 1rem; margin: 0.75rem 0; }
+  article.applied { opacity: 0.6; }
+  .head { display: flex; justify-content: space-between; gap: 1rem; }
+  .kind { font-weight: 600; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; }
+  .kind-revised { color: var(--revised); }
+  .kind-removed { color: var(--removed); }
+  .kind-open { color: var(--open); }
+  .kind-proposed { color: var(--proposed); }
+  code { font: 0.85rem/1.4 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+  blockquote { margin: 0.5rem 0; padding: 0.1rem 0 0.1rem 0.75rem; border-left: 3px solid var(--line); color: var(--muted); font-style: italic; }
+  a { color: var(--link); overflow-wrap: anywhere; }
+  input[type="checkbox"] { width: 1.1rem; height: 1.1rem; vertical-align: -0.15rem; }
+  :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<h1>uptoclaude: disagreements</h1>
+<p class="muted">Each uptoclaude run adds the advice that changed: the old practice, then the new one.
+Tick "applied" once your harness and your own work follow the new practice. A removed atom comes
+back with its restore command, run in the wiki's root folder. After a commit, the restored atom
+counts as new: set its <code>version:</code> to 1 and name each atom's id in the other's body.</p>
+<p class="muted">A proposed removal is not done: the old atom stays in the wiki. Later runs do not come
+back to it. To apply it, run its command in the wiki's root folder, then run
+<code>/atomic-wiki:compile</code>, then tick it.</p>
+<p id="storage" class="muted">Marks live in this browser only.</p>
+<p class="muted">A mark stays on its entry even when a later run replaces the entry's text.</p>
+<div class="bar">
+  <label><input type="checkbox" id="open-only"> Open only (hide applied)</label>
+  <span id="counter" aria-live="polite"></span>
+</div>
+<main id="list"></main>
+<script type="application/json" id="uptoclaude-data">[]</script>
+<script>
+"use strict";
+(function () {
+  // Entry text is data: it reaches the page only through textContent and text nodes.
+  var KEY = "uptoclaude-applied";
+  var KINDS = new Map([
+    ["revised", "Revised"], ["proposed", "Proposed removal, not done"], ["removed", "Removed"], ["open", "Open disagreement"]
+  ]);
+  var NO_STORAGE = "Marks cannot be saved: this browser gives this page no local storage.";
+  var list = document.getElementById("list");
+  var counter = document.getElementById("counter");
+  var openOnly = document.getElementById("open-only");
+  var storage = document.getElementById("storage");
+  var marks = Object.create(null);
+  var store = null;
+
+  try {
+    store = window.localStorage;
+    var saved = JSON.parse(store.getItem(KEY) || "{}");
+    if (saved && typeof saved === "object" && !Array.isArray(saved)) Object.assign(marks, saved);
+  } catch (e) {
+    store = null;
+  }
+  if (!store) storage.textContent = NO_STORAGE;
+
+  function save() {
+    if (!store) return;
+    try {
+      store.setItem(KEY, JSON.stringify(marks));
+    } catch (e) {
+      store = null;
+      storage.textContent = NO_STORAGE;
+    }
+  }
+
+  function str(value) {
+    return value === undefined || value === null ? "" : String(value);
+  }
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function line(label, value, code) {
+    var p = el("p");
+    p.appendChild(el("strong", "", label + " "));
+    p.appendChild(code ? el("code", "", str(value)) : document.createTextNode(str(value)));
+    return p;
+  }
+
+  var entries;
+  try {
+    entries = JSON.parse(document.getElementById("uptoclaude-data").textContent);
+    if (!Array.isArray(entries)) throw new Error("not an array");
+  } catch (e) {
+    list.appendChild(el("p", "", "The data of this page could not be read."));
+    return;
+  }
+
+  var items = [];
+  var sections = [];
+  var byPeriod = new Map();
+  entries.forEach(function (entry) {
+    if (!entry || typeof entry !== "object") return;
+    var period = str(entry.period);
+    var section = byPeriod.get(period);
+    if (!section) {
+      section = { node: el("section"), items: [] };
+      section.node.appendChild(el("h2", "", period.split("--").join(" to ")));
+      byPeriod.set(period, section);
+      sections.push(section);
+      list.appendChild(section.node);
+    }
+    var id = str(entry.id);
+    var kind = str(entry.kind);
+    var article = el("article");
+    var head = el("div", "head");
+    head.appendChild(el("span", "kind kind-" + (KINDS.has(kind) ? kind : "other"), KINDS.get(kind) || kind));
+    var label = el("label");
+    var box = el("input");
+    box.type = "checkbox";
+    box.checked = marks[id] === true;
+    label.appendChild(box);
+    label.appendChild(document.createTextNode(" applied"));
+    head.appendChild(label);
+    article.appendChild(head);
+    // For an open disagreement neither side is the one to apply.
+    article.appendChild(line(kind === "open" ? "Existing:" : "Old:", entry.old_practice));
+    article.appendChild(line(kind === "open" ? "Disputed by:" : "New:", entry.new_practice));
+    if (entry.evidence) article.appendChild(el("blockquote", "", str(entry.evidence)));
+    if (entry.evidence_path) article.appendChild(el("p", "muted", "Found in " + str(entry.evidence_path)));
+    if (kind === "revised") {
+      article.appendChild(line("Atom:", entry.old_atom, true));
+    } else {
+      var arrow = kind === "open" ? " ↔ " : " → ";
+      article.appendChild(line("Atoms:", str(entry.old_atom) + arrow + str(entry.new_atom), true));
+    }
+    var url = str(entry.source_url);
+    var source = el("p");
+    source.appendChild(el("strong", "", "Source: "));
+    if (/^https:\/\//i.test(url)) {
+      var link = el("a", "", url);
+      link.href = url;
+      link.rel = "noopener noreferrer";
+      source.appendChild(link);
+    } else {
+      source.appendChild(document.createTextNode(url));
+    }
+    if (entry.source_date) source.appendChild(document.createTextNode(", " + str(entry.source_date)));
+    article.appendChild(source);
+    if (kind === "removed") article.appendChild(line("Restore:", entry.restore, true));
+    if (kind === "proposed") article.appendChild(line("Remove by hand:", entry.remove, true));
+    box.addEventListener("change", function () {
+      if (box.checked) marks[id] = true;
+      else delete marks[id];
+      save();
+      update();
+    });
+    var item = { article: article, box: box };
+    items.push(item);
+    section.items.push(item);
+    section.node.appendChild(article);
+  });
+
+  if (!items.length) list.appendChild(el("p", "muted", "No entries yet."));
+
+  function update() {
+    var applied = 0;
+    items.forEach(function (item) {
+      if (item.box.checked) applied += 1;
+      item.article.classList.toggle("applied", item.box.checked);
+      item.article.hidden = openOnly.checked && item.box.checked;
+    });
+    sections.forEach(function (section) {
+      section.node.hidden = section.items.every(function (item) { return item.article.hidden; });
+    });
+    counter.textContent = applied + " of " + items.length + " applied";
+  }
+
+  openOnly.addEventListener("change", update);
+  update();
+})();
+</script>
+</body>
+</html>

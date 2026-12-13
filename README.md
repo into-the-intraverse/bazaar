@@ -32,6 +32,7 @@ Then install individual plugins:
 | `reprompt` | Rewrite a draft message to Claude into the prompt shape the current model works best with — the reason, the goal instead of steps, what done looks like; stamped with the model and date it was checked for |
 | `retell` | Recall quiz that ends in atoms — extract a source into atoms and check the source holds up, interview the user on what they remember without revealing the atoms, then rewrite them in the user's own voice |
 | `ui-ux-pro-max` | UI/UX design intelligence — styles, palettes, typography, component patterns for building polished interfaces |
+| `uptoclaude` | Read official Anthropic sources for a period — blogs, changelogs, prompting docs, team posts on X — into an atomic-wiki, and write a note of what is new and what is outdated |
 | `valyu-search` | Valyu API toolkit — real-time search across web, academic, financial, healthcare, news, and more, with AI-synthesized answers and deep research reports |
 | `youread` | Extract YouTube content — subtitles plus on-screen slides, figures, and paper citations — into Markdown source notes for a wiki |
 

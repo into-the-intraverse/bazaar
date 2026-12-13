@@ -130,6 +130,11 @@
       "name": "reprompt",
       "description": "Rewrite a draft message to Claude into the prompt shape the current model works best with — the reason, the goal instead of steps, what done looks like; stamped with the model and date it was checked for",
       "source": "./plugins/reprompt"
+    },
+    {
+      "name": "uptoclaude",
+      "description": "Read official Anthropic sources for a period — blogs, changelogs, prompting docs, team posts on X — into an atomic-wiki, and write a note of what is new and what is outdated",
+      "source": "./plugins/uptoclaude"
     }
   ]
 }
