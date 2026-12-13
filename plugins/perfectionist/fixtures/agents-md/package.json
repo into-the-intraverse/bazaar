@@ -1,0 +1,15 @@
+{
+  "name": "courier",
+  "private": true,
+  "packageManager": "pnpm@9.1.0",
+  "scripts": {
+    "test": "vitest run",
+    "test:integration": "vitest run --dir tests/integration",
+    "format": "biome format --write ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.8.3",
+    "typescript": "^5.5.2",
+    "vitest": "^2.0.1"
+  }
+}

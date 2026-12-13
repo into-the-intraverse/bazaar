@@ -37,7 +37,7 @@ budget_impact: saves_always_on
 ## Good enforcement example
 
 ```yaml
-severity: critical
+severity: minor
 class: prose_only_invariant
 surface: CLAUDE.md
 confidence: high
@@ -47,4 +47,5 @@ evidence:
 remediation: enforce
 enforcement_mechanism: hook
 budget_impact: maintainability_only
+notes: CI already catches a skipped lint run, so the cost is a slower feedback loop, not a repeated failure or unsafe behavior.
 ```

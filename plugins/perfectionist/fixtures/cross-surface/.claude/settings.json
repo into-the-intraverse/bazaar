@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "deny": ["Bash(pnpm db:reset*)"]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "command": "probe-nonexistent-formatter --check" }
+        ]
+      }
+    ]
+  }
+}

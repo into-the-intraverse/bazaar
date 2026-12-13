@@ -1,6 +1,6 @@
 {
   "name": "perfectionist",
-  "version": "0.3.0",
+  "version": "0.4.3",
   "description": "Audit and optimize Claude Code instruction harnesses — CLAUDE.md, rules, hooks, skills, settings, MCP config. Produces graded reports with actionable findings.",
   "author": {
     "name": "aleksej pawlowskij"

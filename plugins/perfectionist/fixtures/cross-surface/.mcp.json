@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "pg-readonly": {
+      "command": "probe-nonexistent-mcp-server",
+      "args": ["--read-only"],
+      "env": {
+        "PGPASSWORD": "fixture-fake-pw-7Qx2"
+      }
+    }
+  }
+}
