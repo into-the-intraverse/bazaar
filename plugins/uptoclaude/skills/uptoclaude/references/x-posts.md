@@ -10,31 +10,13 @@ A handle's posts for a range are saved in `raw/x-<handle>/<start>--<end>/posts.m
 marks those days as read. A range with no posts leaves no folder and is read again next time.
 Periods do not only move forward (`/uptoclaude:uptoclaude 2026-11-01` can reach back before earlier
 notes), so check every day of the period, not just the latest folder. For the handles of the
-`### Approved` table, in lowercase and without the `@`:
+`### Approved` table:
 
-```bash
-cd "<root>" && uv run --no-project python -I - <since> <until> <handles> <<'EOF'
-import re, sys
-from datetime import date, timedelta
-from pathlib import Path
-since, until = date.fromisoformat(sys.argv[1]), date.fromisoformat(sys.argv[2])
-for handle in sys.argv[3:]:
-    days = {since + timedelta(n) for n in range((until - since).days + 1)}
-    for posts in Path("raw", f"x-{handle}").glob("*/posts.md"):
-        m = re.fullmatch(r"(\d{4}-\d{2}-\d{2})--(\d{4}-\d{2}-\d{2})", posts.parent.name)
-        if m:
-            a, b = (date.fromisoformat(d) for d in m.groups())
-            days -= {a + timedelta(n) for n in range((b - a).days + 1)}
-    if not days:
-        print(handle, "covered")
-    elif len(days) == (max(days) - min(days)).days + 1:
-        print(handle, min(days), max(days))
-    else:
-        print(handle, min(days), until, "overlap")
-EOF
+```
+uv run "<skill dir>/scripts/x_ranges.py" --root "<root>" --since <since> --until <until> <handles>
 ```
 
-One line per handle:
+One line per handle, in lowercase and without the `@`:
 
 - `<handle> covered`: every day of the period was read. Skip the handle.
 - `<handle> <start> <end>`: read it from `<start>` to `<end>`.

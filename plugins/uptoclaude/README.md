@@ -5,9 +5,9 @@ repo, then writes a note of what is new, what is outdated and how to work now.
 
 The sources are in `skills/uptoclaude/sources.md`: the Anthropic and Claude blogs, the Claude Code
 changelog, the Claude Platform release notes, the prompting docs, and the X accounts the owner
-approved. One subagent reads each source into `raw/`, `/atomic-wiki:ingest` turns the new
-material into atoms, and the note lands in `digests/uptoclaude/<since>--<until>.md`. uptoclaude never
-commits.
+approved. Each source is read into `raw/` (the prompting docs by a script, the blogs and
+changelogs by subagents where that pays), `/atomic-wiki:ingest` turns the new material into
+atoms, and the note lands in `digests/uptoclaude/<since>--<until>.md`. uptoclaude never commits.
 
 ## Install
 
@@ -28,11 +28,13 @@ Inside an atomic-wiki repo with no uncommitted changes under `atoms/`, `raw/` or
 ```
 
 A period is whole UTC days that are over in every timezone: it ends on the UTC date of 36 hours
-ago, and later days are read on the next run. Asking "what's new from Anthropic?" starts it too.
+ago, and later days are read on the next run. Asking "what's new from Anthropic?" starts it too:
+then it first tells you the period, the sources and whether X will be read and billed, and asks
+before it fetches.
 
-It needs the atomic-wiki plugin, `uv`, `curl` and GNU `date` (Git Bash on Windows has it; the
-macOS `date` does not); on Windows, Claude Code must run its Bash commands in Git Bash. On first
-use `uvx` downloads `trafilatura` (which turns article pages into Markdown) from PyPI.
+It needs the atomic-wiki plugin, `uv` and `curl`; on Windows, Claude Code must run its Bash
+commands in Git Bash. On first use `uvx` downloads `trafilatura` (which turns article pages into
+Markdown) from PyPI.
 
 ## If a run stops halfway
 

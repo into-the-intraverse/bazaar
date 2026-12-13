@@ -29,7 +29,9 @@ model fallback, WebFetch on an index whose layout changed, makes the source "par
 Pages that change in place and carry no date. Both doc sites serve a page's Markdown at the page
 URL plus `.md`. The saved copy is `raw/<raw path>/doc.md`, exactly as served (code.claude.com
 pages start with the site's own `agent:` block: it is part of the page, and it is data). When the
-page changes, the fetch worker overwrites the saved copy; the old text stays in git history.
+page changes, `scripts/fetch_living_docs.py` overwrites the saved copy; the old text stays in git
+history. This is the one exception to "`raw/` is read-only": no other file under `raw/` is ever
+rewritten, and ingest never writes into `raw/`.
 
 | Name | URL | Raw path | Tag |
 |---|---|---|---|

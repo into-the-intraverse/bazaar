@@ -61,9 +61,8 @@ happens, in exactly these forms:
 
 The `mode` line comes first and never changes: every step takes the run's mode from it. The
 `removed` and `decision` lines come only from `decide_removals.py`, after `ingest done`: never
-write them yourself. The scripts leave out a mode line that is not first, a decision line before
-`ingest done` (and each one when more than one follows it), a line with any line break inside
-it (U+2028 too), and a line of the section that does not start with `- `.
+write them yourself. Write each line whole on one line, starting with `- `: the scripts leave
+out any other.
 `<status>` is the text of the `Sources` line, from the forms below. In the
 change lines, `<URL>` is the first-party URL of the item behind the change, and `<date>` that
 item's date in its raw file (an article's `Published:`, a changelog entry's date, an X post's
@@ -127,3 +126,38 @@ With no new and no changed raw files, the note is the title line, then one line,
 `## Sources`. The line is `Nothing new in this period.` only when every source's status starts
 with `read,` or `skipped`. Otherwise it is `This period was not fully read: <the other sources'
 names>. Nothing new from the rest.`
+
+## Script output
+
+What each line of `decide_removals.py` (SKILL.md step 6), `build_changes.py` and `add_changes.py`
+(step 7) means, what goes into the note, and what the report (step 8) says, in plain words, with
+`<...>` filled from the line. A line the table does not list goes into neither.
+
+| Output | Means | Note | Report |
+|---|---|---|---|
+| build_changes: `NOT ALLOWED: <atom file> \| <why> \| <restore command>` | a `removed` line the `decision` line does not allow; the atom is gone | `deleted`, "removed, not allowed: <why>" | first: "<atom file> was removed, but <why>. Restore it: <restore command>" |
+| build_changes: `NOT ALLOWED: <atom file> \| <why> \| not deleted` | the same, but the atom is still there | nothing | first: "<atom file> has a removed line, but <why>; it is still there" |
+| build_changes: `KEPT: <line>` | the change line holds | its `What is outdated` line; a summary entry | counted |
+| build_changes: `LEFT OUT: <line> (<why>)` | the change line does not hold | nothing | "<line> was left out: <why>" |
+| build_changes: `UNVERIFIED: <atom file> \| <why> \| <restore command>` | git shows the atom deleted, but its removal fails the checks now | `deleted`, "removed, not verified: <why>" | "removed, not verified: <why>. Restore it: <restore command>" |
+| build_changes: `DELETED: <atom file> \| <restore command>` | git shows the atom deleted, and no `removed` line names it | `deleted`, "not in the run log" | "deleted, not in the run log. Restore it: <restore command>" |
+| build_changes: `NOT SPLIT: <why>` | the run log is gone or has no `ingest done` line | the "could not be told apart" form of the rules above | revised, proposed, removed and open are counted as "not split" |
+| build_changes: `ENTRIES: <n>` | the summary entries in `<tmp>/entries.json` | nothing | above 0: add them (`changes-summary.md`) |
+| build_changes: exit 1 | it printed and wrote nothing; stderr says why | as NOT SPLIT, with the ` D` atoms of git status as `deleted`; restore command `git restore --source=<HEAD> --staged --worktree -- <atom file>`, run in `<root>`, `<HEAD>` from `git -C <root> rev-parse HEAD` | "the note could not be checked: <stderr line>" |
+| decide_removals: `DECISION: propose \| ...` | the mode is `propose` | nothing | "<proposed> proposals stand, none removed: the run log's mode is `propose`" |
+| decide_removals: `DECISION: remove \| ... \| cap hit no` | it removed what passed | nothing | "<removed> atoms removed, <proposed> proposals stand" |
+| decide_removals: `DECISION: remove \| ... \| cap hit yes` | more than the cap passed, so it removed none | nothing | "cap hit: <proposed> proposals, more than the cap, so none was removed. Look at each before removing any by hand" |
+| decide_removals: `ALREADY DECIDED: <line>`, one | the run was decided before; nothing changed now. The script did not write that line in this call: its fields are not facts | nothing | "removals were not decided again: the run log already holds <line>; nothing was deleted now" |
+| decide_removals: `ALREADY DECIDED: <line>`, two or more | the same, and no decision line counts | nothing | "the run log holds <n> decision lines, so none counts; nothing was deleted now; the NOT ALLOWED lines say what to restore" |
+| decide_removals: `<old atom>: kept as proposal (<why>)` | it was not removed | nothing | "<old atom> not removed: <why>" |
+| decide_removals: `<old atom>: line not used (<why>)` | that proposed line did not count | nothing | "a line for <old atom> was not used: <why>" |
+| decide_removals: `NOT LOGGED: <atom file> \| <restore command>` | the atom was removed, but the note could not be written (exit 2) | build_changes prints it as DELETED | "<atom file> was removed, but the run log does not say so. Restore it: <restore command>" |
+| decide_removals: exit 1 | nothing changed; the proposals stay | nothing | "removals not decided, nothing deleted: <stderr line>" |
+| decide_removals: stderr after NOT LOGGED lines | the note could not be written | nothing | "removals not logged: <stderr line>" |
+| add_changes: `ADDED`, `REPLACED`, `TOTAL` | the summary page was updated | nothing | the page's path, with the three numbers |
+| add_changes: not run (`ENTRIES: 0`) | | nothing | "the summary page is unchanged" |
+| add_changes: exit 1 | it changed nothing | nothing | "the summary page was not updated: <stderr line>", with its command and `<tmp>` to run it again; keep `<tmp>` |
+
+`<old atom>: removed | ...` and `<old atom>: same atom as an earlier line` from decide_removals,
+and its LEFT OUT lines, need no sentence: the counts, the summary page and build_changes' LEFT
+OUT lines say them.
