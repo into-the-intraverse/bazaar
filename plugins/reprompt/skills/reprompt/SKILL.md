@@ -23,19 +23,22 @@ Up to four short parts in plain prose, in the draft's language. Drop a part when
 
 | Take out | Why |
 |---|---|
-| Numbered step lists | They narrow the model to the writer's version of the job. Replace them with the goal. |
+| Numbered step lists | They narrow the model to the writer's version of the job. Replace them with the goal. Keep a list only when its order or completeness is the point, such as a migration sequence or a release checklist. |
 | `IMPORTANT`, `CRITICAL`, `MUST`, `ALWAYS`, `NEVER`, capitals | They over-trigger current models. State the wanted behavior plainly, with its reason. |
-| "Don't do X" rules | Say what to do instead. |
+| Vague or absolute "don't" rules ("never touch the config") | Say what to do instead, or give the rule its scope and reason ("ask before editing the config"): the model reads "never" as absolute. Keep specific, named exclusions ("no cream background, no pill-shaped buttons", "leave the tests alone") as written; those work. |
 | "Think carefully" | Thinking is on by default; its depth is set by effort, not by the prompt. |
-| "Walk me through your reasoning" | On Fable and Opus 5.5 it can trigger a `reasoning_extraction` refusal. |
+| "Walk me through your reasoning" | On Fable and Opus 5.5 it can trigger a `reasoning_extraction` refusal. If the draft wants a justification, ask for a short explanation of the answer, or for the sources and lines it rests on. |
 | "Double-check", "verify with a subagent" | The model already verifies its own work; this buys a second, paid pass. |
-| Anti-formatting rules ("no bullets") | Current models already format sparingly. If formatting matters, say when it is appropriate. |
+| "Use subagents for X" with no reason | The model decides when delegation pays. Keep delegation the draft gives a reason for, such as a model choice or work that splits into independent parts. |
+| Anti-formatting rules ("no bullets") | Fable 5.2 follows style rules closely, so a blanket rule strips formatting the reader would want. If formatting matters, say when it is appropriate. |
 
 Keep hard facts the model can't know — paths, names, numbers, deadlines — exactly as written.
 
 ## Gaps
 
 Don't invent context the draft doesn't give. Put a bracketed placeholder where it is missing, like `[who reads this]`, so the user fills it in: a guessed audience steers the model wrong.
+
+When the draft describes in prose something that already exists as a file — a mockup, a test suite, a function to port — point to it with `@path`, or leave a placeholder such as `[@path to the test it must pass]`. Code is a clearer spec than a description of it.
 
 If the draft describes a large build whose done-state the user can't state yet, say so in one line and suggest `/grill:grill` instead: an interview gets the spec out faster than guessing it into a prompt.
 
