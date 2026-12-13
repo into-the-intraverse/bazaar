@@ -1,0 +1,15 @@
+# Auto-generated artifacts
+index.md
+lint-report.md
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+.obsidian/
+__pycache__/
+*.pyc
