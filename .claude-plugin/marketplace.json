@@ -9,10 +9,7 @@
     {
       "name": "atomic-wiki",
       "description": "Ingest -> atoms -> compile -> wiki -> query pipeline with automated lint maintenance",
-      "source": {
-        "source": "github",
-        "repo": "into-the-intraverse/atomic-wiki"
-      }
+      "source": "./plugins/atomic-wiki"
     },
     {
       "name": "perfectionist",
