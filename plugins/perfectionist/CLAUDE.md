@@ -8,7 +8,7 @@ perfectionist is a Claude Code skill that audits and optimizes instruction harne
 
 ## Structure
 
-- `skills/perfectionist/SKILL.md` — the entire skill logic. This is the control plane and must stay under 500 lines (enforced by a PostToolUse hook in `.claude/settings.json`: warning at 450, block at 500).
+- `skills/perfectionist/SKILL.md` — the entire skill logic. This is the control plane and must stay under 500 lines (enforced by a PostToolUse hook in the bazaar repo's `.claude/settings.json`: warning at 450, block at 500).
 - `skills/perfectionist/references/` — detail files loaded on demand by the skill, not always-on:
   - `finding-model.md` — optional finding fields, tags, worked examples
   - `examples.md` — annotated before/after harness examples

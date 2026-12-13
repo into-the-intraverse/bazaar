@@ -2,5 +2,19 @@
   "enabledPlugins": {
     "youread@bazaar": true,
     "skill-creator@claude-plugins-official": true
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "& \"$env:CLAUDE_PROJECT_DIR/.claude/hooks/check-skill-lines.ps1\"; exit $LASTEXITCODE"
+          }
+        ]
+      }
+    ]
   }
 }
