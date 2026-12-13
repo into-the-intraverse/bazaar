@@ -4,20 +4,20 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Bazaar is a personal Claude Code plugin marketplace. It acts as a catalog that references plugin repos hosted on GitHub. No build system, no runtime — just `marketplace.json`, metadata, and small maintenance tools.
+Bazaar is a personal Claude Code plugin marketplace. The owner's own plugins live inline under `plugins/`; third-party plugins are referenced by their GitHub source. No build system, no runtime — just `marketplace.json`, metadata, and small maintenance tools.
 
 ## Structure
 
-- `.claude-plugin/marketplace.json` — the catalog; lists all plugins with their source repos
-- `plugins/` — optional directory for inline plugins bundled directly in this repo
+- `.claude-plugin/marketplace.json` — the catalog; lists all plugins with their sources (an inline path or a GitHub repo)
+- `plugins/` — the owner's own plugins, bundled inline in this repo
 - `tools/sync_readme.py` — regenerates the README plugin table from the catalog
 - `tools/validate_marketplace.py` — deep check: clones every source and verifies it is installable
 
 ## Adding a plugin
 
-1. External repo: add an entry with `"source": {"source": "github", "repo": "owner/repo"}` (pin with `ref`/`sha` if needed). For a plugin living in a subdirectory of a repo, use `"source": {"source": "git-subdir", "url": "...", "path": "..."}`.
+1. Third-party plugin (external repo): add an entry with `"source": {"source": "github", "repo": "owner/repo"}` (pin with `ref`/`sha` if needed). For a plugin living in a subdirectory of a repo, use `"source": {"source": "git-subdir", "url": "...", "path": "..."}`.
 2. Repo without `.claude-plugin/plugin.json` (bare skills): add `"strict": false` and, if the skills aren't at a default location (`skills/` dir or root `SKILL.md`), point `"skills"` at the skill directories.
-3. Inline: create `plugins/<name>/.claude-plugin/plugin.json` and `plugins/<name>/skills/<name>/SKILL.md`, then add a `"source": "./plugins/<name>"` entry
+3. Own plugin (inline): create `plugins/<name>/.claude-plugin/plugin.json` and `plugins/<name>/skills/<name>/SKILL.md`, then add a `"source": "./plugins/<name>"` entry
 
 Then run `uv run python tools/validate_marketplace.py` to verify installability (clones all sources; needs network).
 
