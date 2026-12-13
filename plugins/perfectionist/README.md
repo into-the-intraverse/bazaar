@@ -107,8 +107,6 @@ Or use the slash command with an explicit mode: `/perfectionist audit`, `/perfec
 ```
 .claude-plugin/
 └── plugin.json                       # Plugin metadata
-commands/
-└── perfectionist.md                  # /perfectionist slash command
 skills/
 └── perfectionist/
     ├── SKILL.md                      # Core skill (control plane, under 500 lines)

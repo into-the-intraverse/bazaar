@@ -2,6 +2,7 @@
 name: perfectionist
 description: Activate when the user wants to edit, trim, audit, reorganize, or debug CLAUDE.md or any Claude Code config file. This covers: bloated or messy CLAUDE.md files; Claude running wrong commands or using the wrong package manager due to bad instructions; conflicting rules between CLAUDE.md and .claude/rules; broken subagent references; instruction harness audits across rules, hooks, settings, and MCP config; extracting review checklists or scoped content out of the root claude file; and creating or fixing pre-commit hooks or other Claude Code hooks. Trigger whenever the user's problem traces back to how Claude is configured or instructed — even if they say "claude file" instead of "CLAUDE.md". Skip general coding, non-config docs, test failures, CI pipelines, and conceptual questions about Claude.
 disable-model-invocation: true
+argument-hint: "[audit|propose|apply] [--json] [path]"
 ---
 
 # Claude Perfectionist
@@ -37,6 +38,14 @@ Apply the highest-leverage changes directly with file edits. Keep the edit set s
 Apply edits only files inside the repo being audited. User-level and managed files (e.g., `~/.claude/CLAUDE.md`) get proposed snippets, never direct edits.
 
 If the user does not specify a mode, default to `propose`.
+
+## Arguments
+
+Arguments: $ARGUMENTS
+
+- If the arguments contain `audit`, `propose`, or `apply`, run in that execution mode.
+- If the arguments contain `--json`, also emit the machine-readable JSON report defined by `references/report-schema.json`.
+- If the arguments name a path or package, scope the audit to that part of the repo plus the shared surfaces above it.
 
 ## Core Rules
 
