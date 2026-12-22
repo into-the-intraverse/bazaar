@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "reprompt",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Rewrite a draft message to Claude into the prompt shape the current model works best with — the reason, the goal instead of steps, what done looks like; stamped with the model and date it was checked for",
   "author": {
     "name": "aleksej pawlowskij"
