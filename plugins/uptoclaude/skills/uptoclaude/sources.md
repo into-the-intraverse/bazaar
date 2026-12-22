@@ -1,7 +1,8 @@
 # uptoclaude sources
 
 The list uptoclaude reads. The owner edits it by hand. First-party pages only: no summaries, no
-third-party blogs. Every URL here was opened on 2026-12-13; none blocked a plain `curl`.
+third-party blogs. Every URL here was opened on 2026-12-13, the 5.6 guides on 2026-12-22; none blocked a plain
+`curl`.
 
 The raw folder is under the wiki's `raw/`. The tag goes on every atom ingested from the source.
 
@@ -20,7 +21,7 @@ model fallback, WebFetch on an index whose layout changed, makes the source "par
 | claude.dev blog | articles | https://claude.dev/ | claude-dev | anthropic-official | List: RSS `https://claude.dev/rss.xml` (`<link>`, `<pubDate>`, `<dc:creator>`). Body: the post URL without its trailing `/`, plus `.md`, is the whole `article.md`, header included: save it as served. `claude.dev/blog` redirects to `claude.dev/`. |
 | Claude blog | articles | https://claude.com/resources/articles | claude-blog | anthropic-official | List: RSS `https://claude.com/resources/articles/rss.xml` (`<link>`, `<pubDate>`; the 50 newest). Body: HTML page. Old links `claude.com/blog/<slug>` redirect to `claude.com/resources/articles/<slug>`. |
 | Anthropic Engineering | articles | https://www.anthropic.com/engineering | anthropic-engineering | anthropic-official | List: no feed; the index HTML has one `data-listing-row` row per item, with its link (`/research/<slug>`), title and `<time>` date `Mon D, YYYY`: about 24 items, back to 2025-06, then "See more" (JavaScript). Body: HTML page. Old links `/engineering/<slug>` redirect to `/research/<slug>`. |
-| Anthropic News | articles | https://www.anthropic.com/news | anthropic-news | anthropic-official | List: no feed; the index HTML has one `data-listing-row` row per item of "All news", with its link, title and `<time>` date `Mon D, YYYY`: about two months of items, then "See more" (JavaScript). Take only links under `/news/` and top-level model pages such as `/claude-opus-5-5`; skip `/research/` (the Engineering row reads engineering posts) and `/features/`. Save only items about Claude models, Claude Code, the Claude API or ways of working with Claude; skip company, policy, finance and customer news, and list them under `SKIPPED`. Body: HTML page. |
+| Anthropic News | articles | https://www.anthropic.com/news | anthropic-news | anthropic-official | List: no feed; the index HTML has one `data-listing-row` row per item of "All news", with its link, title and `<time>` date `Mon D, YYYY`: about two months of items, then "See more" (JavaScript). Take only links under `/news/` and top-level model pages such as `/claude-opus-5-6-and-sonnet-5-6`; skip `/research/` (the Engineering row reads engineering posts) and `/features/`. Save only items about Claude models, Claude Code, the Claude API or ways of working with Claude; skip company, policy, finance and customer news, and list them under `SKIPPED`. Body: HTML page. |
 | Claude Code changelog | changelog | https://code.claude.com/docs/en/changelog | claude-code-changelog | anthropic-official | Read `https://code.claude.com/docs/en/changelog.md` (newest first, about 1.6 MB). Entry heading: a version line matching `^\*\*[0-9]+\.[0-9]+\.[0-9]+\*\*$`; the next non-blank line is its date, `Month D, YYYY`. Dates fallback: https://github.com/anthropics/claude-code/releases (tag `v<version>`). |
 | Claude Platform release notes | changelog | https://platform.claude.com/docs/en/release-notes/overview | claude-platform-release-notes | anthropic-official | Read `https://platform.claude.com/docs/en/release-notes/overview.md`. Entry heading: a date line matching `^### [A-Z][a-z]+ [0-9]{1,2}, [0-9]{4}$`, newest first; entries cover the API, the SDKs and the Console. |
 
@@ -37,15 +38,17 @@ rewritten, and ingest never writes into `raw/`.
 |---|---|---|---|
 | Prompting best practices | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices | claude-platform-docs/claude-prompting-best-practices | anthropic-official |
 | Prompting Claude Fable 5.2 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2 | claude-platform-docs/prompting-claude-fable-5-2 | anthropic-official |
-| Prompting Claude Opus 5.5 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5 | claude-platform-docs/prompting-claude-opus-5-5 | anthropic-official |
-| Prompting Claude Sonnet 5.5 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5 | claude-platform-docs/prompting-claude-sonnet-5-5 | anthropic-official |
+| Prompting Claude Opus 5.6 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6 | claude-platform-docs/prompting-claude-opus-5-6 | anthropic-official |
+| Prompting Claude Sonnet 5.6 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6 | claude-platform-docs/prompting-claude-sonnet-5-6 | anthropic-official |
 | Prompting Claude Haiku 5.5 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5 | claude-platform-docs/prompting-claude-haiku-5-5 | anthropic-official |
+| Prompting Claude Opus 5.5 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5 | claude-platform-docs/prompting-claude-opus-5-5 | anthropic-official |
 | Prompting Claude Opus 5 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5 | claude-platform-docs/prompting-claude-opus-5 | anthropic-official |
 | Best practices for Claude Code | https://code.claude.com/docs/en/best-practices | claude-code-docs/best-practices | anthropic-official |
 
-Not listed: the prompting guides for older models (Fable 5, Fable 5.1, Opus 4.8, Sonnet 5),
-which the docs navigation still lists, and the prompt engineering overview, which only points to
-Prompting best practices. Prompting Claude Opus 5 stays because the wiki already holds it.
+Not listed: the prompting guides for older models (Fable 5, Fable 5.1, Opus 4.8, Sonnet 5,
+Sonnet 5.5) and the prompt engineering overview, which only points to Prompting best practices.
+Prompting Claude Opus 5.5 and Opus 5 stay because the wiki already holds them; the Opus 5.6 guide
+also builds on the 5.5 one.
 
 ## X accounts
 
