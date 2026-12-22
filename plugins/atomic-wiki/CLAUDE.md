@@ -7,4 +7,4 @@ This directory (`plugins/atomic-wiki/` in the bazaar repo) is the source of the 
 - Skills are in `skills/`, bundled scripts in `scripts/`, hooks in `hooks/hooks.json`.
 - Consumer projects get their own `atoms/`, `wiki/`, `raw/` via the `/atomic-wiki:init` skill.
 
-When editing a `SKILL.md`, use the `superpowers:writing-skills` skill.
+When editing a `SKILL.md`, use the `skill-creator` skill.
