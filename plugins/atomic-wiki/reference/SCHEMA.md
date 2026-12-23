@@ -225,7 +225,7 @@ The five operations are skills provided by the **atomic-wiki** plugin, invoked a
 | `/atomic-wiki:factcheck` | user-written or freshly extracted atoms, before commit | verify claims against sources, attach found references, propose corrections |
 | `/atomic-wiki:compile` | new or changed atoms | group atoms into a wiki page (typical = 3–8 atoms per page) |
 | `/atomic-wiki:lint` | periodic, or after a large compile pass | programmatic check + LLM semantic check of the wiki pages |
-| `/atomic-wiki:query` | answering a question | read `index.md`, load relevant pages, answer |
+| `/atomic-wiki:query` | answering a question | read `index.md`, load relevant pages, follow `source_ids` when a detail is missing, answer |
 
 Read the corresponding skill's `SKILL.md` in the plugin when running each.
 

@@ -329,7 +329,7 @@ Wiki isn't done after the first build. Five continuous operations, each provided
 | `/atomic-wiki:factcheck` | user-written or freshly extracted atoms, before commit | Verify each atom's claims: confirm cited research/authors actually say what the atom says, attach found reference URLs to `source_ids`, propose corrections for factual errors. Against a specific source when one is given. For atoms ingest just extracted, only the claims that point outside their source. |
 | `/atomic-wiki:compile` | new or changed atoms | Group atoms into a wiki page (or update one). Parallel-compile uses a slug-lock to avoid filename collisions. |
 | `/atomic-wiki:lint` | periodic, or after large changes | Programmatic check (`lint.sh`) for ghost links, orphans, format violations, missing image files, missing summaries, compile debt; LLM check of the wiki pages for contradictions, concept gaps, expired claims, weak orphans. Appends findings to `lint-report.md`. |
-| `/atomic-wiki:query` | answering a question | Read `index.md`, load relevant pages only, answer. Optionally write back the synthesis as a new atom or version bump. |
+| `/atomic-wiki:query` | answering a question | Read `index.md`, load relevant pages only, follow `source_ids` when a detail is missing, answer. Optionally write back the synthesis as a new atom or version bump. |
 
 The atomic-wiki plugin's hooks keep the housekeeping invisible: `gen-index.sh` runs after every wiki edit, `lint.sh` runs at the end of every turn and sends Claude back to fix the errors it finds, and atoms that pile up without a page get compiled automatically. The git pre-commit hook is installed per-clone by `/atomic-wiki:init` — re-run init after cloning.
 

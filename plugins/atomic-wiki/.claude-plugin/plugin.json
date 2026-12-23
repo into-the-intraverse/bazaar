@@ -1,7 +1,7 @@
 {
   "name": "atomic-wiki",
   "displayName": "Atomic Wiki",
-  "version": "0.7.2",
+  "version": "0.7.3",
   "description": "Ingest -> atoms -> factcheck -> compile -> wiki -> query pipeline with automated lint maintenance",
   "author": { "name": "aleksej pawlowskij", "email": "1394349+into-the-intraverse@users.noreply.github.com" }
 }
