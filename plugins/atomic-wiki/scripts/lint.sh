@@ -5,6 +5,8 @@
 # Output: lint-report.md at repo root.
 # stop-hook.sh reads the last stdout line ("Lint complete: N errors, ...") and the "- " lines of the
 # error sections by name (Ghost Links, Format Violations, Ghost Image Embeds): keep them in step.
+# It runs at the end of every turn, and starting a process is slow on Windows: search all files with
+# one grep and use bash builtins per file, never a process per page or atom.
 
 ROOT="$(git -C "${CLAUDE_PROJECT_DIR:-$PWD}" rev-parse --show-toplevel 2>/dev/null)" || exit 0
 [ -d "$ROOT/wiki" ] || exit 0      # not a wiki project -> no-op silently
@@ -23,29 +25,44 @@ declare -A SLUGS
 while IFS= read -r f; do
   rel="${f#$WIKI_DIR/}"
   slug="${rel%.md}"
-  base="$(basename "$slug")"
-  case "$base" in
+  case "${slug##*/}" in
     _template|README) continue ;;
   esac
   SLUGS["$slug"]=1
 done < <(find "$WIKI_DIR" -type f -name '*.md')
+
+# The slugs in a stable order, for the loops below.
+PAGES=()
+if [ ${#SLUGS[@]} -gt 0 ]; then
+  mapfile -t PAGES < <(printf '%s\n' "${!SLUGS[@]}" | sort)
+fi
+
+# Matches of a pattern in the .md files under the given folders of $ROOT, as <file>\0<match>\n,
+# with <file> relative to $ROOT.
+# search <grep options> <pattern> <folder>...
+search() {
+  ( cd "$ROOT" && grep -raHZ --include='*.md' "$@" 2>/dev/null )
+}
 
 # ─── 1. Ghost Links ───
 echo "## 1. Ghost Links (links pointing to non-existent pages)" >> "$REPORT"
 echo "" >> "$REPORT"
 FOUND_GHOST=0
 
-for slug in "${!SLUGS[@]}"; do
-  f="$WIKI_DIR/$slug.md"
-  while IFS= read -r link; do
-    target="${link%%|*}"
-    if [[ -z "${SLUGS[$target]}" ]]; then
-      echo "- \`$slug\` → \`[[$target]]\` (not found)" >> "$REPORT"
-      FOUND_GHOST=1
-      ((ERRORS++))
-    fi
-  done < <(grep -o '\[\[[^]]*\]\]' "$f" 2>/dev/null | sed 's/^\[\[//;s/\]\]$//')
-done
+declare -A INCOMING   # slug -> 1 when a page links to it (section 2)
+while IFS= read -r -d '' f && IFS= read -r link; do
+  slug="${f#wiki/}"; slug="${slug%.md}"
+  [ -n "${SLUGS[$slug]}" ] || continue
+  link="${link#\[\[}"; link="${link%\]\]}"
+  target="${link%%|*}"
+  if [ -n "$target" ] && [ -n "${SLUGS[$target]}" ]; then
+    INCOMING["$target"]=1
+  else
+    echo "- \`$slug\` → \`[[$target]]\` (not found)" >> "$REPORT"
+    FOUND_GHOST=1
+    ((ERRORS++))
+  fi
+done < <(search -o '\[\[[^]]*\]\]' wiki)
 
 if [ $FOUND_GHOST -eq 0 ]; then
   echo "None." >> "$REPORT"
@@ -57,23 +74,8 @@ echo "## 2. Orphan Pages (no incoming links from other wiki pages)" >> "$REPORT"
 echo "" >> "$REPORT"
 FOUND_ORPHAN=0
 
-declare -A INCOMING
-for slug in "${!SLUGS[@]}"; do
-  INCOMING["$slug"]=0
-done
-
-for slug in "${!SLUGS[@]}"; do
-  f="$WIKI_DIR/$slug.md"
-  while IFS= read -r link; do
-    target="${link%%|*}"
-    if [[ -n "${SLUGS[$target]}" ]]; then
-      INCOMING["$target"]=$(( ${INCOMING[$target]:-0} + 1 ))
-    fi
-  done < <(grep -o '\[\[[^]]*\]\]' "$f" 2>/dev/null | sed 's/^\[\[//;s/\]\]$//')
-done
-
-for slug in $(echo "${!SLUGS[@]}" | tr ' ' '\n' | sort); do
-  if [[ "${INCOMING[$slug]}" == "0" ]]; then
+for slug in "${PAGES[@]}"; do
+  if [ -z "${INCOMING[$slug]}" ]; then
     echo "- \`$slug\`" >> "$REPORT"
     FOUND_ORPHAN=1
     ((WARNINGS++))
@@ -90,11 +92,10 @@ echo "## 3. Format Violations" >> "$REPORT"
 echo "" >> "$REPORT"
 FOUND_FORMAT=0
 
-for slug in "${!SLUGS[@]}"; do
-  f="$WIKI_DIR/$slug.md"
-
+for slug in "${PAGES[@]}"; do
   # 3a. First line must be `# title`
-  first_line=$(head -1 "$f")
+  first_line=""
+  IFS= read -r first_line < "$WIKI_DIR/$slug.md"
   if [[ ! "$first_line" =~ ^#\  ]]; then
     echo "- \`$slug\`: first line is not \`# title\` → \`$first_line\`" >> "$REPORT"
     FOUND_FORMAT=1
@@ -130,13 +131,17 @@ FOUND_OUTDATED=0
 
 PATTERNS='currently v[0-9]|latest v[0-9]|just released|recently released|brand new|newly released'
 
-for slug in "${!SLUGS[@]}"; do
-  f="$WIKI_DIR/$slug.md"
-  matches=$(grep -nE "$PATTERNS" "$f" 2>/dev/null)
-  if [ -n "$matches" ]; then
+declare -A OUTDATED   # slug -> its matching lines
+while IFS= read -r -d '' f && IFS= read -r match; do
+  slug="${f#wiki/}"; slug="${slug%.md}"
+  OUTDATED["$slug"]+="$match"$'\n'
+done < <(search -nE "$PATTERNS" wiki)
+
+for slug in "${PAGES[@]}"; do
+  if [ -n "${OUTDATED[$slug]}" ]; then
     echo "### \`$slug\`" >> "$REPORT"
     echo '```' >> "$REPORT"
-    echo "$matches" >> "$REPORT"
+    printf '%s' "${OUTDATED[$slug]}" >> "$REPORT"
     echo '```' >> "$REPORT"
     FOUND_OUTDATED=1
     ((WARNINGS++))
@@ -155,24 +160,21 @@ echo "## 5. Ghost Image Embeds (image paths that do not resolve)" >> "$REPORT"
 echo "" >> "$REPORT"
 FOUND_GHOST_IMG=0
 
-while IFS= read -r f; do
-  case "$(basename "$f")" in
+while IFS= read -r -d '' f && IFS= read -r embed; do
+  case "${f##*/}" in
     _template.md|README.md) continue ;;
   esac
-  dir="$(dirname "$f")"
-  rel="${f#$ROOT/}"
-  while IFS= read -r path; do
-    path="${path%% *}"   # drop optional markdown title after the path
-    case "$path" in
-      http://*|https://*|data:*) continue ;;
-    esac
-    if [ ! -f "$dir/$path" ]; then
-      echo "- \`$rel\` → \`$path\` (missing)" >> "$REPORT"
-      FOUND_GHOST_IMG=1
-      ((ERRORS++))
-    fi
-  done < <(grep -o '!\[[^]]*\]([^)]*)' "$f" 2>/dev/null | sed 's/^!\[[^]]*\](//;s/)$//')
-done < <(find "$ROOT/atoms" "$WIKI_DIR" -type f -name '*.md' 2>/dev/null)
+  path="${embed#*\](}"; path="${path%)}"
+  path="${path%% *}"   # drop optional markdown title after the path
+  case "$path" in
+    http://*|https://*|data:*) continue ;;
+  esac
+  if [ ! -f "$ROOT/${f%/*}/$path" ]; then
+    echo "- \`$f\` → \`$path\` (missing)" >> "$REPORT"
+    FOUND_GHOST_IMG=1
+    ((ERRORS++))
+  fi
+done < <(search -o '!\[[^]]*\]([^)]*)' atoms wiki)
 
 if [ $FOUND_GHOST_IMG -eq 0 ]; then
   echo "None." >> "$REPORT"
@@ -186,9 +188,22 @@ echo "## 6. Missing Summaries (no \`> summary\` line under the title)" >> "$REPO
 echo "" >> "$REPORT"
 FOUND_NO_SUMMARY=0
 
-for slug in $(echo "${!SLUGS[@]}" | tr ' ' '\n' | sort); do
-  f="$WIKI_DIR/$slug.md"
-  if ! awk 'NR==1{next} /^[[:space:]]*$/{next} {found = /^> ?[^[:space:]]/; exit} END{exit !found}' "$f"; then
+# True when the first non-blank line after the title of <file> is a `> summary`.
+has_summary() {
+  local line summary='^> ?[^[:space:]]'
+  {
+    IFS= read -r line
+    while IFS= read -r line || [ -n "$line" ]; do
+      [[ "$line" =~ ^[[:space:]]*$ ]] && continue
+      [[ "$line" =~ $summary ]]
+      return
+    done
+  } < "$1"
+  return 1
+}
+
+for slug in "${PAGES[@]}"; do
+  if ! has_summary "$WIKI_DIR/$slug.md"; then
     echo "- \`$slug\`" >> "$REPORT"
     FOUND_NO_SUMMARY=1
     ((WARNINGS++))

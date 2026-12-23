@@ -58,5 +58,44 @@ else
   echo "FAIL case5"; fail=1
 fi
 
-rm -rf "$t1" "$t2" "$t3" "$t4" "$t5"
+# Case 6: broken link, orphan, bad title and outdated marker are each reported in their section.
+t6="$(mktemp -d)"; git -C "$t6" init -q
+mkdir -p "$t6/wiki/mcp"
+printf '# Auth\n\n> s\n\n[[mcp/transport|the transport]] and [[mcp/nope]] and [[]]\n' > "$t6/wiki/mcp/auth.md"
+printf 'Transport\n\n> s\n\nThis was just released.\n' > "$t6/wiki/mcp/transport.md"
+printf '[[mcp/ignored]]\n' > "$t6/wiki/mcp/README.md"
+out="$( cd "$t6" && CLAUDE_PROJECT_DIR="$t6" bash "$LINT" 2>&1 )"
+report="$(cat "$t6/lint-report.md")"
+orphans="$(sed -n '/^## 2\. /,/^## 3\. /p' <<<"$report")"
+if grep -qF '`mcp/auth` → `[[mcp/nope]]` (not found)' <<<"$report" && ! grep -qF 'mcp/ignored' <<<"$report" \
+  && grep -qF -- '- `mcp/auth`' <<<"$orphans" && ! grep -qF '`mcp/transport`' <<<"$orphans" \
+  && grep -qF '`mcp/transport`: first line is not' <<<"$report" && grep -qF '5:This was just released.' <<<"$report" \
+  && [[ "$out" == "Lint complete: 3 errors, 2 warnings."* ]]; then
+  echo "PASS case6"
+else
+  echo "FAIL case6: $out"; fail=1
+fi
+
+# Case 7: the number of processes does not grow with the wiki (the lint runs at the end of every turn).
+# Stand-ins on PATH log each call and hand over to the real tool.
+t7="$(mktemp -d)"; git -C "$t7" init -q
+mkdir -p "$t7/bin" "$t7/wiki/mcp" "$t7/atoms/mcp"
+for tool in grep sed awk head basename dirname; do
+  printf '#!/bin/bash\necho x >> "%s/calls"\nexec "%s" "$@"\n' "$t7" "$(command -v $tool)" > "$t7/bin/$tool"
+  chmod +x "$t7/bin/$tool"
+done
+calls() {   # calls <pages>: write that many pages and atoms, lint, print the number of tool calls
+  local i
+  for ((i = 1; i <= $1; i++)); do
+    printf '# P\n\n> s\n\n[[mcp/p1]]\n' > "$t7/wiki/mcp/p$i.md"
+    printf -- '---\nid: mcp/a%s\nversion: 1\n---\n\nClaim.\n' "$i" > "$t7/atoms/mcp/a$i.md"
+  done
+  : > "$t7/calls"
+  ( cd "$t7" && PATH="$t7/bin:$PATH" CLAUDE_PROJECT_DIR="$t7" bash "$LINT" >/dev/null 2>&1 )
+  wc -l < "$t7/calls" | tr -d ' '
+}
+few="$(calls 2)"; many="$(calls 12)"
+if [ "$few" -gt 0 ] && [ "$few" = "$many" ]; then echo "PASS case7"; else echo "FAIL case7: $few calls for 2 pages, $many for 12"; fail=1; fi
+
+rm -rf "$t1" "$t2" "$t3" "$t4" "$t5" "$t6" "$t7"
 exit $fail
