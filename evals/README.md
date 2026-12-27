@@ -32,7 +32,7 @@ In a session where the command can't start, follow `RUNNER.md`.
 
 ## Test a change
 
-Run the cases of that skill on the old and on the new version, from two checkouts. Keep the change only if it wins by more than the runs of one version differ among themselves.
+Run the cases of that skill on the old and on the new version, from two checkouts. Keep the change only if it wins by more than the runs of one version differ among themselves. A removal only has to show no loss: `.claude/skills/refresh-skills/SKILL.md` says how.
 
 ## Case layout
 
