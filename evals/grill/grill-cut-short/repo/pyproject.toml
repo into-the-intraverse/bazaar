@@ -1,0 +1,4 @@
+[project]
+name = "notes-api"
+version = "0.3.0"
+dependencies = ["fastapi", "sqlite-utils", "httpx"]

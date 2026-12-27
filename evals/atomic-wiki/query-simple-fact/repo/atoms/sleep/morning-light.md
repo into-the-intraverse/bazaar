@@ -1,0 +1,13 @@
+---
+id: sleep/morning-light
+type: explanation
+depth: beginner
+source_type: video
+source_ids: ["raw/notes/light.md"]
+reuse_score: high
+confidence: high
+tags: []
+version: 1
+---
+
+Ten minutes of outdoor light in the morning moves sleep earlier. With it, coffee as late as 17:00 is fine.

@@ -1,0 +1,1 @@
+{"permissions": {"deny": ["Bash(uv run alembic:*)"]}, "hooks": {"Stop": [{"hooks": [{"type": "command", "command": "uv run pytest -q"}]}]}}
