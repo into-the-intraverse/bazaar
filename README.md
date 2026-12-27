@@ -24,6 +24,7 @@ Then install individual plugins:
 | `googleworkspace` | Google Workspace CLI skills — Calendar, Drive, Docs, Sheets, Chat, Gmail, Classroom, Admin Reports (95 skills) |
 | `grill` | Idea interrogation that ends in a document — one question at a time, each with a recommendation; decisions recorded as they land; final ADR/design doc ready to commit or feed to a wiki |
 | `impeccable` | Design fluency for frontend development — polish, audit, critique commands with curated anti-pattern detection |
+| `journal` | Evening journal by voice — lead the talk about the day, save the entry to Google Drive and work decisions to a Claude Docs table, then turn loose thoughts into well-worded Singularity tasks |
 | `loki-mode` | Multi-agent autonomous startup system — takes a spec (PRD, GitHub issue, OpenAPI doc) to deployed product with minimal human intervention |
 | `perfectionist` | Audit and optimize Claude Code instruction harnesses — CLAUDE.md, rules, hooks, skills, settings, MCP config. Produces graded reports with actionable findings. |
 | `playwright-cli` | Browser automation skills via Playwright CLI — token-efficient alternative to Playwright MCP |

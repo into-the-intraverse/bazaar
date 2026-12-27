@@ -135,6 +135,11 @@
       "name": "uptoclaude",
       "description": "Read official Anthropic sources for a period — blogs, changelogs, prompting docs, team posts on X — into an atomic-wiki, and write a note of what is new and what is outdated",
       "source": "./plugins/uptoclaude"
+    },
+    {
+      "name": "journal",
+      "description": "Evening journal by voice — lead the talk about the day, save the entry to Google Drive and work decisions to a Claude Docs table, then turn loose thoughts into well-worded Singularity tasks",
+      "source": "./plugins/journal"
     }
   ]
 }
