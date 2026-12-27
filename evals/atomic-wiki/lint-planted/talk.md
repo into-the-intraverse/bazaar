@@ -1,1 +1,0 @@
-User: /atomic-wiki:lint

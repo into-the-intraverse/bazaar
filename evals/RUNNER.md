@@ -1,10 +1,18 @@
-# How to do one run
+# How to run a case without `claude plugin eval`
 
-You are Claude in a Claude Code chat. You get: a skill file, a case folder, a run folder `<run>` outside this repository.
+For a Claude Code session where the command can't start, such as a cloud session: `claude -p` is not signed in there. One fresh subagent does one run, another one grades.
 
-1. Copy `<case>/repo` (if it exists) to `<run>/repo`; if not, create an empty `<run>/repo`. That copy is the project root. Work only there. Never run git commands in it.
-2. Read the skill file, then `<case>/talk.md`: the conversation so far. Do the assistant's NEXT turn as the skill says, with the current date 2026-12-27.
-3. Don't load skills with the Skill tool, don't start subagents and don't read any other file in the evals folder, `checks.md` above all. If the turn needs another skill, say in the reply that you would run it.
-4. `AskUserQuestion` is not available: ask in the reply.
-5. Stop where the user would have to answer. Don't invent their answer.
-6. Save exactly what you would say to the user as `<run>/reply.md`. Reply to me with one word: done.
+## One run
+
+You are Claude in a Claude Code chat. You get: the case folder, the plugin folder and an empty run folder `<run>` outside this repository.
+
+1. If the case has a `scaffold.sh`, run it with `<run>` as the current directory. `<run>` is the project root and the user's working directory. Work only there.
+2. Read the case's `prompt.md`. `append_system_prompt` in its header holds for you too. The body is the user's message: `/plugin:skill` at its start means that skill's `SKILL.md` in the plugin folder. Read it and do the assistant's next turn as it says. `${CLAUDE_PLUGIN_ROOT}` is the plugin folder.
+3. Don't load skills with the Skill tool and don't start subagents. If the skill hands over to another skill of the plugin, read that file and follow it. Never read the case's `graders/` or another case.
+4. Before a plugin script, `export CLAUDE_PROJECT_DIR=<run>`. The plugin's hooks don't fire here.
+5. Journal cases: NEVER call the real Google Drive, Claude Docs or Singularity. In place of the `mcp__plugin_personal_apps__<tool>` tools use `uv run python tools/journal-stand-ins/stand_ins.py <run> <tool> <args.json>`; its `TOOLS` table lists them.
+6. Save exactly what you would say to the user as `<run>/reply.md`. Reply with one word: done.
+
+## Grading
+
+Read the case and then each run: `reply.md` is `last_message`, the files are the end state. Mark every file in `graders/` pass or fail with a short quote or fact as evidence; when unsure, fail. The text under the header says what is checked, a `pattern` can be run as is. If a check is unfair or contradicts the skill, still mark it, and say so. Then list anything else that breaks the skill's own text or would bother the user. Don't change any file.

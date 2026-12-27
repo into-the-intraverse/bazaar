@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ingest-merge-and-contradict
+context:
+  scaffold_script: scaffold.sh
