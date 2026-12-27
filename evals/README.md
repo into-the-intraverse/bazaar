@@ -1,6 +1,6 @@
 # Evals
 
-Test cases for the skills of the inline plugins, in the format of [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals.md) (Claude Code 2.1.269 or later). Run them when you change a skill or when a new model comes out.
+Test cases for the skills of the inline plugins and for the repository skill `refresh-skills`, in the format of [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals.md) (Claude Code 2.1.269 or later). Run them when you change a skill or when a new model comes out.
 
 They live outside `plugins/`, so they are not part of an installed plugin. Each case names its plugin in `plugins:`. The run can't read this folder, so Claude never sees the graders.
 
@@ -13,6 +13,9 @@ From the repository root. These are real model calls and count against your limi
 ```
 # grill, reprompt, retell: works anywhere
 claude plugin eval . --tag grill --scaffold --ablation none --allow-tools Write Edit
+
+# refresh-skills: a repository skill, so the scaffold copies it in and the prompt names its file
+claude plugin eval . --tag refresh-skills --scaffold --ablation none --allow-tools Write Edit
 
 # journal: with stand-ins for Google Drive, Claude Docs and Singularity
 claude plugin eval . --tag journal --scaffold --ablation none --allow-real-servers --allow-tools "mcp__plugin_personal_apps__*"
