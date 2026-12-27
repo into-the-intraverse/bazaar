@@ -79,7 +79,7 @@ It reads each page's `*Compiled from atoms: id@version, ...*` footer; an entry w
 
 ## `stop-hook.sh`
 
-The plugin's `Stop` hook. It runs `lint.sh`. When the lint reports errors, Claude does not stop: it is told to fix them and say what it fixed. Then the hook counts the compile debt:
+The plugin's `Stop` hook. It runs `lint.sh` and keeps the `## LLM Lint` section that `/atomic-wiki:lint` added to the report. When the lint reports errors, Claude does not stop: it is told to fix them and say what it fixed. Then the hook counts the compile debt:
 
 - under 8 lines: nothing more happens;
 - 8 to 40: Claude does not stop; it is told to run `/atomic-wiki:compile pending` and report;

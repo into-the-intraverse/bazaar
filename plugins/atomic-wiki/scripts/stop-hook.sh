@@ -8,15 +8,18 @@ BULK=40       # above this the backlog is too large for the end of a turn: tell 
 DIR="$(cd "$(dirname "$0")" && pwd)"
 PAYLOAD="$(cat)"
 
+ROOT="$(git -C "${CLAUDE_PROJECT_DIR:-$PWD}" rev-parse --show-toplevel 2>/dev/null)" || exit 0
+[ -d "$ROOT/wiki" ] || exit 0      # not a wiki project -> no state, no output
+
+# lint.sh rewrites the report from scratch: carry over the findings /atomic-wiki:lint appended to it.
+LLM_LINT="$(sed -n '/^## LLM Lint/,$p' "$ROOT/lint-report.md" 2>/dev/null)"
 LINT_OUT="$(bash "$DIR/lint.sh" 2>/dev/null)"
+[ -n "$LLM_LINT" ] && printf '\n%s\n' "$LLM_LINT" >> "$ROOT/lint-report.md"
 
 # Claude is already continuing because a stop hook asked: never ask twice in one turn.
 case "$PAYLOAD" in
   *'"stop_hook_active":true'*|*'"stop_hook_active": true'*) exit 0 ;;
 esac
-
-ROOT="$(git -C "${CLAUDE_PROJECT_DIR:-$PWD}" rev-parse --show-toplevel 2>/dev/null)" || exit 0
-[ -d "$ROOT/wiki" ] || exit 0      # not a wiki project -> no state, no output
 
 # Ask once per state: a problem a pass could not fix must not bring Claude back every turn.
 # first_time <name> <state>: true when <state> differs from the last one recorded under <name>.

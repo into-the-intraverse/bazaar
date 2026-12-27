@@ -89,5 +89,16 @@ else
   echo "FAIL case10: $out"; fail=1
 fi
 
-rm -rf "$t1" "$t2" "$t4" "$t5" "$t6" "$t8" "$t9" "$t10"
+# Case 11: the findings /atomic-wiki:lint appended to the report survive the hook, once, turn after turn.
+t11="$(project 1)"; hook "$t11" "$IDLE" >/dev/null
+printf '\n## LLM Lint\n\n### Contradictions\n\n- a page against b page\n' >> "$t11/lint-report.md"
+hook "$t11" "$IDLE" >/dev/null; hook "$t11" "$ACTIVE" >/dev/null
+if [ "$(grep -c '^## LLM Lint' "$t11/lint-report.md")" = 1 ] && [ "$(grep -c '^## 7\. ' "$t11/lint-report.md")" = 1 ] \
+  && [ "$(tail -n 1 "$t11/lint-report.md")" = '- a page against b page' ]; then
+  echo "PASS case11"
+else
+  echo "FAIL case11"; fail=1
+fi
+
+rm -rf "$t1" "$t2" "$t4" "$t5" "$t6" "$t8" "$t9" "$t10" "$t11"
 exit $fail

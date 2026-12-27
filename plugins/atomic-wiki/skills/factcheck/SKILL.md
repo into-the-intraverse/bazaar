@@ -64,5 +64,5 @@ Then the correct atoms, one line each: `<branch>/<slug> — ✅ correct; source_
 
 ## Versioning
 
-- Atom already committed → applying a correction bumps `version:` by 1.
+- Atom already committed → any change to its file, `source_ids` and `confidence` included, puts `version:` at 1 above HEAD, once however many changes: the pre-commit hook rejects the commit otherwise. If the claim did not change, the pages need no rewrite: only set the atom's entry in their footers to the new version.
 - Atom never committed (no version in HEAD) → it stays `version: 1` no matter how much changes.
