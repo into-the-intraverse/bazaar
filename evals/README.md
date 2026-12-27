@@ -22,12 +22,17 @@ claude plugin eval . --tag journal --scaffold --ablation none --allow-real-serve
 
 # atomic-wiki, and the same with --tag perfectionist: need a shell
 TMPDIR=~/eval-tmp claude plugin eval . --tag atomic-wiki --scaffold --ablation none --allow-tools Write Edit Bash WebFetch WebSearch
+
+# youread and uptoclaude: need a shell, with stand-ins for YouTube, the Anthropic sites and X
+TMPDIR=~/eval-tmp claude plugin eval . --tag youread --scaffold --ablation none --allow-tools Write Edit Bash
+TMPDIR=~/eval-tmp claude plugin eval . --tag uptoclaude --scaffold --ablation none --allow-tools Write Edit Bash
 ```
 
 - One case: `--case query-simple-fact`. A quick look: `--runs 1`.
 - The report is also published to claude.ai as a private page; `--no-publish` keeps it local.
 - `--ablation none` skips the runs without the plugin: the prompts call the skill by name, so without the plugin there is nothing to compare.
 - `--allow-real-servers` starts only `tools/journal-stand-ins`. No case reaches the real services.
+- `tools/web-stand-ins` answers for the internet in `youread` and `uptoclaude`: no page is fetched and the X API is never billed. Those cases need Python 3.12 or later as `python3`; `youread-question-in-wiki` also needs `ffmpeg`.
 - A shell needs a sandbox: `bubblewrap` and `socat` on Linux, WSL2 on Windows. Create the `TMPDIR` folder first and keep it outside `/tmp`: under `/tmp` the sandbox leaves the project folder read-only.
 - The cases `query-*` need no shell: `--case "query-*"` with `Write Edit` is enough.
 
@@ -45,4 +50,6 @@ Run the cases of that skill on the old and on the new version, from two checkout
 - `graders/`: one check per file. The text under the header says what it checks, also where a `pattern` does the checking.
 - `scaffold.sh` and `case.yaml`: put `repo/` (or `state.json` for journal) into the project folder before the run.
 
-No cases yet: `uptoclaude`, `youread`, `atomic-wiki:init`. Add a case when a skill fails in real use, with the details replaced by invented ones.
+Add a case when a skill fails in real use, with the details replaced by invented ones.
+
+What these cases can't show: `uptoclaude` with real X posts (the accounts are real people, so the stand-in has none), whether the real sites still look the way `sources.md` says, and whether YouTube still answers the scripts. `init-*` set up `work/notes/`, not the project root: the sandbox keeps the root's `.git` read-only, and the hook could not be registered there.

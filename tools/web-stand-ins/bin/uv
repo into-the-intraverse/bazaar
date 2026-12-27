@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# `uv run [--no-project] python ...` and `uv run <script.py> ...`, on the system's Python (3.12 or
+# later) with the stand-in clock and network of site/. The real uv keeps its files in the home
+# folder, which the sandbox of an eval run hides.
+set -eu
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+[ "${1:-}" = run ] || { echo "uv stand-in: only 'uv run' works here" >&2; exit 2; }
+shift
+while [ "${1#--}" != "${1:-}" ]; do shift; done
+case "$1" in python | python3) shift ;; esac
+PYTHONPATH="$root/site" exec python3 "$@"

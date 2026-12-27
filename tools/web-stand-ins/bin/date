@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# The system's date (GNU), at the fixed time of site/stand_in_web.py.
+exec /usr/bin/date -d '2026-12-27 10:00 UTC' "$@"
