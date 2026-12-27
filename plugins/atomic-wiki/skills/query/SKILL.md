@@ -22,11 +22,11 @@ Answer the user's question by reading `index.md`, loading only the relevant wiki
    - **A URL**: `raw/` may hold a copy. Grep `raw/` for the distinctive part of the URL (video id, article slug) and read the note or transcript that matches. No copy: fetch the URL if it is a web page.
    - **A git reference** (`git:<commit>:<path>`, `commit:<sha>`): `git show` it.
    - **Anything else, or a source that is gone**: say which source should hold the detail and that you could not open it.
-5. **Synthesize the answer.** Cite which pages you drew from. Distinguish:
+5. **Synthesize the answer.** Lead with the answer and keep to what was asked: leave out what you searched and neighbouring topics the question doesn't touch. Cite which pages you drew from. Distinguish:
    - **"This is in the wiki"** — direct quote or close paraphrase from a page.
    - **"This is in a source, not in the wiki"** — a detail you found by following the links down.
    - **"This is my synthesis on top of the wiki"** — connecting points across pages, or inferring beyond what's written.
-6. **Offer to write back.** If the synthesis produced a new claim worth retaining, or a source held a detail the wiki should keep, propose:
+6. **Offer to write back.** If the synthesis produced a new claim worth retaining, or a source held a detail the wiki should keep, propose it in one sentence that names the atom and the change; work out the edit after the user agrees. Either:
    - Writing it as a new atom (and recompiling the affected wiki page), OR
    - Editing an existing atom and bumping `version:`.
 
