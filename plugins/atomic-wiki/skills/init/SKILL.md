@@ -31,6 +31,7 @@ for d in atoms wiki raw; do mkdir -p "$d"; [ -e "$d/.gitkeep" ] || : > "$d/.gitk
 
 # 3. Ignore generated files (append once, no duplicates)
 touch .gitignore
+[ -z "$(tail -c 1 .gitignore)" ] || echo >> .gitignore   # a last line without a newline would swallow the next one
 grep -qxF 'index.md' .gitignore       || echo 'index.md'       >> .gitignore
 grep -qxF 'lint-report.md' .gitignore || echo 'lint-report.md' >> .gitignore
 
