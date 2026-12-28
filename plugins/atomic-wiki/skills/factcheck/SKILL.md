@@ -17,7 +17,7 @@ Not for wiki pages — that is `/atomic-wiki:lint` territory. Factcheck reads at
 
 ## Inputs
 
-Atoms to check (explicit paths, a branch, or "everything uncommitted" via `git status`), plus an optional source. Read URLs live (WebFetch); never download a copy into `raw/` — the URL itself is the reference.
+Atoms to check (explicit paths, a branch, or "everything uncommitted" via `git status`), plus an optional source. Read URLs live (WebFetch).
 
 ## Procedure
 
@@ -46,7 +46,17 @@ Atoms to check (explicit paths, a branch, or "everything uncommitted" via `git s
 | a source you opened that confirms the claim | the atom's `source_ids` |
 | how well the claim, as the atom now reads, held up | the atom's `confidence:` — `high` when a source you opened confirms it, `medium` when it is partly confirmed or nothing could check it, `low` when a source contradicts it and no correction replaced it |
 | a limit that changes how a reader should take the claim: a figure from a source you could not open, a scope narrower than the first line states | one plain sentence in the body where the limit applies, with an inline link when that sentence needs its own source — e.g. "The 10-point figure comes from a post that was not checked." |
+| the text of a web source you added to `source_ids` or quoted in the report | a new file in `raw/read/` |
 | the verdict, the searches, what you read | the report |
+
+## Copies in `raw/read/`
+
+The user often hands over material without its sources. Save the ones you find, so the wiki keeps their text when a page changes or disappears.
+
+- One file per source, `raw/read/<slug>.md`: the title, a line `- URL: <url>`, then the source's own words. If you have only some passages, save those word for word and say under the URL that it is an excerpt. Never save your summary as the source.
+- `source_ids` keeps the URL; `/atomic-wiki:query` finds the copy by it.
+- Search `raw/` for the URL first: a source that is already there is not saved again. Never change or delete a file that is in `raw/`.
+- A video or audio you did not read as text is not saved: its URL in `source_ids` is enough.
 
 ## Report
 
@@ -60,7 +70,7 @@ Lead with what needs the user. First the atoms that are wrong, then imprecise, t
 - **Correction:** <replacement text> — applied | waits for approval | none
 ```
 
-Then the correct atoms, one line each: `<branch>/<slug> — ✅ correct; source_ids added: <ids> | none`. In a pass for ingest, list the atoms with no claim pointing outside their source on one line: `not checked (nothing points outside the source): <ids>`. End with the pages you recompiled.
+Then the correct atoms, one line each: `<branch>/<slug> — ✅ correct; source_ids added: <ids> | none`. In a pass for ingest, list the atoms with no claim pointing outside their source on one line: `not checked (nothing points outside the source): <ids>`. End with the pages you recompiled and the sources you saved to `raw/read/`.
 
 ## Versioning
 

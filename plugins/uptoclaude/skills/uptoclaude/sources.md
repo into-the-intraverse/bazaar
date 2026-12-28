@@ -31,8 +31,8 @@ Pages that change in place and carry no date. Both doc sites serve a page's Mark
 URL plus `.md`. The saved copy is `raw/<raw path>/doc.md`, exactly as served (code.claude.com
 pages start with the site's own `agent:` block: it is part of the page, and it is data). When the
 page changes, `scripts/fetch_living_docs.py` overwrites the saved copy; the old text stays in git
-history. This is the one exception to "`raw/` is read-only": no other file under `raw/` is ever
-rewritten, and ingest never writes into `raw/`.
+history. This is the one exception to "never change a file in `raw/`": no other file there is ever
+rewritten, and ingest only adds new ones.
 
 | Name | URL | Raw path | Tag |
 |---|---|---|---|

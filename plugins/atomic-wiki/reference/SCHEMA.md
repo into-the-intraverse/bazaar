@@ -9,7 +9,7 @@ Reference spec: mental model, file formats, lifecycle rules, what you must never
 Three storage layers and one navigation layer. History is in git — there is no separate log file.
 
 ```
-raw/                  sources you may read but never write
+raw/                  sources: add new files, never change the ones there
 atoms/                knowledge atoms, organized by topic-branch
   <branch-1>/         one folder per topic
   <branch-2>/         each contains atoms (source of truth)
@@ -19,7 +19,7 @@ wiki/                 compiled pages, mirrors the atom branch tree
 index.md              auto-generated wiki navigation
 ```
 
-Atoms are mutable but versioned: edit the atom in place, bump the integer in `version:` when the body changed beyond formatting. Git is the audit trail — `git log atoms/<branch>/<file>.md` shows every prior version. The pre-commit hook (installed by `/atomic-wiki:init`, running the vendored `.wiki/check-version-bump.sh`) refuses commits where an atom's body changed without a version bump.
+Atoms are mutable but versioned: edit the atom in place, bump the integer in `version:` when anything in the file changed beyond whitespace, frontmatter included. Git is the audit trail — `git log atoms/<branch>/<file>.md` shows every prior version. The pre-commit hook (installed by `/atomic-wiki:init`, running the vendored `.wiki/check-version-bump.sh`) refuses commits where an atom changed without a version bump.
 
 Wiki is rebuildable from atoms. If a wiki page is wrong, fix the underlying atom and recompile, never patch the wiki.
 
@@ -53,7 +53,7 @@ version: 1
 | `reuse_score` | `high` = standalone-publishable, `medium` = needs companions, `low` = niche. |
 | `confidence` | How well the claim, as the atom now reads, holds up. Ingest sets it from the source; factcheck updates it: `high` = a source it opened confirms the claim, `medium` = partly confirmed or nothing could check it, `low` = a source contradicts it and no correction replaced it. |
 | `tags` | Cross-cutting concerns. Used to surface related atoms across branches. |
-| `version` | Integer, starts at `1`. Bump by 1 every time the body changes beyond pure whitespace. The pre-commit hook enforces this. |
+| `version` | Integer, starts at `1`. Bump by 1 every time the file changes beyond pure whitespace, other frontmatter fields included. The pre-commit hook enforces this. |
 
 Dates are deliberately **not** in frontmatter. Git tracks creation (`git log --diff-filter=A --follow -- <file>`) and last-modified (`git log -1`). Obsidian Dataview can query `file.ctime` / `file.mtime` directly.
 
@@ -75,7 +75,7 @@ Pattern: `<descriptive-slug>.md`
 - Refine, don't copy. Strip filler from the source; preserve the author's voice and stance.
 - An image that anchors the claim (chart, diagram, slide, code screenshot) is embedded in the
   body with standard markdown: `![alt](../../raw/<path>)`. Reference `raw/` — never copy the
-  file into `atoms/`. "Read-only" forbids writing into `raw/`, not linking to it.
+  file into `atoms/`. Linking to `raw/` is the intended use.
 - Cite source at the end if you want traceability beyond `source_ids`. The quote must carry what
   `source_ids` cannot — a memorable phrasing, an attribution, a figure. A quote that paraphrases
   the first line is a third copy of the claim.
@@ -281,12 +281,12 @@ Use hash IDs when you need to detect that a source was modified after extraction
 
 ## What you must not do
 
-- **Edit an atom's body without bumping `version:`.** The pre-commit hook will reject the commit. If the only change is whitespace/formatting, the hook lets it through unchanged.
+- **Edit an atom without bumping `version:`.** The pre-commit hook will reject the commit. If the only change is whitespace/formatting, the hook lets it through unchanged.
 - **Create a new atom for an evolved view.** Edit the existing atom and bump the version. Git keeps the prior text. Don't reintroduce `_archive/` or `superseded_by`.
 - **Write a second atom for a claim an existing atom already makes.** Append the new source to that atom's `source_ids` instead — cross-source confirmation is the point.
 - **Add `created:` or `updated:` to frontmatter.** Git and Obsidian Dataview both have these — frontmatter dates drift.
 - **Date-prefix atom filenames.** Same reason. `slug.md`, not `YYYY-MM-DD-slug.md`.
-- **Write to `raw/`.** It is read-only from your perspective. (Linking to `raw/` files from atoms and wiki pages is fine — that is how images are used.)
+- **Change or delete a file in `raw/`.** Adding a new source file is fine: `/atomic-wiki:factcheck` saves the web sources it used to `raw/read/`.
 - **Copy images out of `raw/`.** Atoms and wiki pages embed them by reference (`../../raw/...`); the file has one committed home.
 - **Invent branches without user approval.** Branch design has independence/scale/boundary criteria.
 - **Prefix wiki slugs with the branch name.** The branch is the folder; the slug is what's inside it. `wiki/mcp/auth.md`, not `wiki/mcp/mcp-auth.md`.
@@ -301,7 +301,7 @@ Use hash IDs when you need to detect that a source was modified after extraction
 ## Customizing for your domain
 
 - **Add `source_type` values** for your sources (e.g. `email`, `slack`, `obsidian`).
-- **Add `type` values** if your knowledge has categories beyond the seven defaults.
+- **Add `type` values** if your knowledge has categories beyond the six defaults.
 - **Adjust temporal regex** in `${CLAUDE_PLUGIN_ROOT}/scripts/lint.sh` to match your conventions.
 - **Tune length thresholds** if your wiki style is denser or looser than 1500–2500 words.
 

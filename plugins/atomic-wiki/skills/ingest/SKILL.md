@@ -17,7 +17,7 @@ Not for checking atoms the user already wrote about a source — that is `/atomi
 
 ## Procedure
 
-1. **Read the source.** Treat `raw/` as read-only. Never write back into it.
+1. **Read the source.** Never change or delete a file in `raw/`. The factcheck pass adds the web sources it used as new files.
 2. **Classify each segment.** Per segment, mark:
    - **extract** — contains a knowledge point, view, experience, or method that stands alone. Even out of original context, this segment has teaching or reference value.
    - **skip** — pure social interaction, restating others' views, filler agreement, action items, unannotated news restatement, time-sensitive ephemera, pure emotion.
@@ -111,8 +111,8 @@ An image belongs to the segment it appears in:
 
 - If the image anchors the segment's claim (a chart, diagram, slide, table, code screenshot),
   the atom **embeds it**: `![<alt>](../../raw/<path-to-image>)`. Atoms live two levels below the
-  repo root, so the prefix is always `../../raw/`. Reference the file where it lives — `raw/`
-  being read-only means you never *write* there; linking to it is the intended use.
+  repo root, so the prefix is always `../../raw/`. Reference the file where it lives,
+  never copy it.
 - If the text stands alone without the image, leave the image out.
 - For video sources, anchor `source_ids` to the moment: append the segment's timestamp to the
   URL, e.g. `["https://www.youtube.com/watch?v=ID&t=252"]` for a claim made at 04:12. Write the
