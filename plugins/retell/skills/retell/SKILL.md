@@ -126,6 +126,6 @@ answer — remembering a claim the source got wrong is recall, not an error.
 
 ### Gates that stay the user's
 
-`youread` tells you not to run ingest yourself; invoking `/retell` is that ask, so you drive the
+`youread` tells you not to run ingest yourself; invoking `/retell:retell` is that ask, so you drive the
 chain. Two decisions remain theirs: a new atom branch needs approval, and nothing is committed
 without it.

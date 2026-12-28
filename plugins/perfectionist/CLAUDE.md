@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-perfectionist is a Claude Code skill that audits and optimizes instruction harnesses (CLAUDE.md files, rules, hooks, settings, MCP config, etc.). It is pure markdown and JSON — no build system, no runtime dependencies, no tests, no linting.
+perfectionist is a Claude Code skill that audits and optimizes instruction harnesses (CLAUDE.md files, rules, hooks, settings, MCP config, etc.). It is pure markdown and JSON — no build system, no runtime dependencies, no linting. Its test cases are in `evals/perfectionist/` at the repo root.
 
 ## Structure
 

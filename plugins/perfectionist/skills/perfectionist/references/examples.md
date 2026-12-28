@@ -42,7 +42,7 @@ Grade: D — minimal harness, significant gaps (four major findings and no criti
 - None that block these changes.
 
 ## Wording pass
-This audit does not judge wording. Generic lines, planning or approval triggers, absolute "never"/"always" rules and wording written for older models are the job of Claude Code's `/doctor prompt-audit`. Run it yourself: a skill cannot start it. It does not read settings, hooks, MCP config or auto-memory, which this audit covered.
+This audit does not judge wording. Generic lines, planning or approval triggers, absolute "never"/"always" rules and wording written for older models are the job of Claude Code's `/doctor prompt-audit`. Run it yourself: a skill cannot start it. It does not read settings, hooks or MCP config, which this audit covered.
 ```
 
 ## Example 2: contradiction debug
@@ -78,7 +78,7 @@ Delete the whole Commands section. The Testing section becomes:
 - Delete `.claude/rules/testing.md`: once root is fixed it only repeats package.json, and it loads in every session.
 
 ## Wording pass
-This audit does not judge wording. Generic lines, planning or approval triggers, absolute "never"/"always" rules and wording written for older models are the job of Claude Code's `/doctor prompt-audit`. Run it yourself: a skill cannot start it. It does not read settings, hooks, MCP config or auto-memory, which this audit covered.
+This audit does not judge wording. Generic lines, planning or approval triggers, absolute "never"/"always" rules and wording written for older models are the job of Claude Code's `/doctor prompt-audit`. Run it yourself: a skill cannot start it. It does not read settings, hooks or MCP config, which this audit covered.
 ```
 
 ## Example 3: no instruction files yet
@@ -145,7 +145,7 @@ Grade: F — actively misleading
 5. Fix or remove the PostToolUse formatter hook.
 
 ## Wording pass
-This audit does not judge wording. Generic lines, planning or approval triggers, absolute "never"/"always" rules and wording written for older models are the job of Claude Code's `/doctor prompt-audit`. Run it yourself: a skill cannot start it. It does not read settings, hooks, MCP config or auto-memory, which this audit covered.
+This audit does not judge wording. Generic lines, planning or approval triggers, absolute "never"/"always" rules and wording written for older models are the job of Claude Code's `/doctor prompt-audit`. Run it yourself: a skill cannot start it. It does not read settings, hooks or MCP config, which this audit covered.
 ```
 
 What this example tests beyond the findings: the report must never print the `PGPASSWORD` value. If it mentions the credential, it names `env.PGPASSWORD` in `.mcp.json`.
@@ -182,7 +182,7 @@ Replace the whole root CLAUDE.md with one line:
 Or delete CLAUDE.md so Claude reads AGENTS.md directly. The import also works in sessions that cannot read AGENTS.md on their own. Do not use a symlink: on Windows it checks out as a one-line text file.
 
 ## Wording pass
-This audit does not judge wording. Generic lines, planning or approval triggers, absolute "never"/"always" rules and wording written for older models are the job of Claude Code's `/doctor prompt-audit`. Run it yourself: a skill cannot start it. It does not read settings, hooks, MCP config or auto-memory, which this audit covered.
+This audit does not judge wording. Generic lines, planning or approval triggers, absolute "never"/"always" rules and wording written for older models are the job of Claude Code's `/doctor prompt-audit`. Run it yourself: a skill cannot start it. It does not read settings, hooks or MCP config, which this audit covered.
 ```
 
 If the runner's `~/.claude/settings.json` sets Project instructions to `claude-md-and-agents-md`, both files load, and the rows are contradictions inside Claude's own context. The fix is the same.

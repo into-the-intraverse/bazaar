@@ -68,7 +68,7 @@ The report adapts its template to the scenario: default audit, a repo with no in
 
 ### Pairs with `/doctor prompt-audit`
 
-perfectionist does not judge wording. Generic lines ("write clean code"), planning or approval triggers, absolute "never"/"always" rules and wording written for older models are the job of Claude Code's built-in `/doctor prompt-audit`, which is updated with each model. Run it yourself: a skill cannot start it, so perfectionist's report only points to it. The built-in does not read settings, hooks, `.mcp.json` or auto-memory, and it does not judge where content should live. perfectionist covers those, along with contradictions between the instructions and the manifests, agents and config.
+perfectionist does not judge wording. Generic lines ("write clean code"), planning or approval triggers, absolute "never"/"always" rules and wording written for older models are the job of Claude Code's built-in `/doctor prompt-audit`, which is updated with each model. Run it yourself: a skill cannot start it, so perfectionist's report only points to it. The built-in does not read settings, hooks or `.mcp.json`, and it does not judge where content should live. perfectionist covers those, along with contradictions between the instructions and the manifests, agents and config.
 
 ## Modes
 

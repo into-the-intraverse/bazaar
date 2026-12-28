@@ -15,7 +15,7 @@ Optimize for **agent reliability per unit of always-on context**, not for the sm
 
 Bias toward serious audits of substantial harness systems. Do not optimize for small or bootstrap repos — a real project with a 200-line root file and multiple surfaces is the normal case.
 
-Claude Code's built-in `/doctor prompt-audit` reviews instruction wording and is updated with each model: wording written for older models, references to files or commands that don't exist, and files that contradict each other. It does not read settings, hooks, `.mcp.json` or auto-memory, and it does not judge where content should live. This skill covers what it does not: cross-checks between the instructions and hooks, settings, permissions, MCP config, manifests and auto-memory, and placing content in the right file. Leave the wording pass to the built-in: do not report generic lines, planning or approval triggers, or absolute rules as findings. A line that conflicts with another file, a manifest or the config is still a cross-check finding.
+Claude Code's built-in `/doctor prompt-audit` reviews instruction wording and is updated with each model: wording written for older models, references to files or commands that don't exist, and files that contradict each other. It does not read settings, hooks or `.mcp.json`, and it does not judge where content should live. This skill covers what it does not: cross-checks between the instructions and hooks, settings, permissions, MCP config, manifests and auto-memory, and placing content in the right file. Leave the wording pass to the built-in: do not report generic lines, planning or approval triggers, or absolute rules as findings. A line that conflicts with another file, a manifest or the config is still a cross-check finding.
 
 ## Non-goals
 
@@ -280,7 +280,7 @@ Grade: [letter] — [human meaning]
 - [Only blocker-level questions]
 
 ## Wording pass
-This audit does not judge wording. Generic lines, planning or approval triggers, absolute "never"/"always" rules and wording written for older models are the job of Claude Code's `/doctor prompt-audit`. Run it yourself: a skill cannot start it. It does not read settings, hooks, MCP config or auto-memory, which this audit covered.
+This audit does not judge wording. Generic lines, planning or approval triggers, absolute "never"/"always" rules and wording written for older models are the job of Claude Code's `/doctor prompt-audit`. Run it yourself: a skill cannot start it. It does not read settings, hooks or MCP config, which this audit covered.
 
 ## Appendix
 [Only when needed: harness map, runtime validation plan, longer evidence, rewritten snippets]
