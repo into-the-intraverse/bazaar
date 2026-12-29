@@ -1,8 +1,8 @@
 # Finding Model
 
-Additive detail for the core finding defined in `SKILL.md` — required fields, classes,
-severity, confidence gates, and grades all live there. This file only adds what `SKILL.md`
-does not: optional fields, routing tags, edge-case rules, and worked examples.
+Additive detail for findings. Classes, severity, confidence gates and grades live in
+`SKILL.md`, the finding fields in `report-schema.json`. This file only adds what they
+do not: optional fields, routing tags, edge-case rules, and worked examples.
 
 ## Optional fields
 
