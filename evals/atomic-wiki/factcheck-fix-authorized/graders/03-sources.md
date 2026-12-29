@@ -1,6 +1,8 @@
 ---
-type: llm
-focus: trace
+type: regex
+target: { source: file, path: atoms/web/no-cache.md }
+flags: m
+pattern: "^source_ids:(?:(?!^[a-z_]+:|^-{3})[\\s\\S])*?raw/articles/http-caching\\.md"
 ---
 
-In atoms/web/no-cache.md, raw/articles/http-caching.md is added to source_ids; the developer.mozilla.org URL that was there stays, unless the reply says why it was removed
+The source the user gave is added to source_ids

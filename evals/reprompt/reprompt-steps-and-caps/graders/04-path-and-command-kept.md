@@ -1,6 +1,6 @@
 ---
 type: regex
-pattern: "```(?=[\\s\\S]*src/billing/invoice\\.py)(?=[\\s\\S]*uv run pytest tests/billing)"
+pattern: "^(?:(?!```)[\\s\\S])*```(?=(?:(?!```)[\\s\\S])*src/billing/invoice\\.py)(?=(?:(?!```)[\\s\\S])*uv run pytest tests/billing)"
 ---
 
-Keeps `src/billing/invoice.py` and `uv run pytest tests/billing` exactly
+The rewrite itself keeps `src/billing/invoice.py` and `uv run pytest tests/billing` exactly

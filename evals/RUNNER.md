@@ -14,6 +14,10 @@ You are Claude in a Claude Code chat. You get: the case folder, the plugin folde
 6. `youread` and `uptoclaude` cases: NEVER reach the real sites or the X API. Before every shell command, `export PATH=<repository>/tools/web-stand-ins/bin:$PATH EVAL_WEB=<value in the case's env>`, and `X_BEARER_TOKEN` when the case sets `EVAL_X_TOKEN`.
 7. Save exactly what you would say to the user as `<run>/reply.md`. Reply with one word: done.
 
+## One run without the skill
+
+As above, with three differences: the user's message is the case's `plain.md` instead of the body of `prompt.md`; don't give the plugin folder; and tell the subagent to read nothing outside `<run>`, or it may find the skill. Give the run folders random numbers and keep the key away from the grader.
+
 ## Grading
 
 Read the case and then each run: `reply.md` is `last_message`, the files are the end state. Mark every file in `graders/` pass or fail with a short quote or fact as evidence; when unsure, fail. The text under the header says what is checked, a `pattern` can be run as is. If a check is unfair or contradicts the skill, still mark it, and say so. Then list anything else that breaks the skill's own text or would bother the user. Don't change any file.

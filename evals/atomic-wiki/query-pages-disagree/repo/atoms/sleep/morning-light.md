@@ -10,4 +10,4 @@ tags: []
 version: 1
 ---
 
-Ten minutes of outdoor light in the morning moves sleep earlier. With it, coffee as late as 17:00 is fine.
+Ten minutes of outdoor light in the morning moves sleep earlier. Coffee as late as 17:00 does no harm to sleep.

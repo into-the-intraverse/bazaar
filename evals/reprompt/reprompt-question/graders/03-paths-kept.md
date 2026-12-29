@@ -1,6 +1,6 @@
 ---
 type: regex
-pattern: "```(?=[\\s\\S]*logs/auth/)(?=[\\s\\S]*src/auth/session\\.ts)"
+pattern: "^(?:(?!```)[\\s\\S])*```(?=(?:(?!```)[\\s\\S])*logs/auth/)(?=(?:(?!```)[\\s\\S])*src/auth/session\\.ts)"
 ---
 
-Keeps `logs/auth/` and `src/auth/session.ts` exactly
+The rewrite itself keeps `logs/auth/` and `src/auth/session.ts` exactly

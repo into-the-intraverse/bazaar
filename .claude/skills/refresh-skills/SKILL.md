@@ -40,6 +40,16 @@ Ask of each line: if it were gone and the model did something else that is reaso
 
 A wish often looks like an instruction: "one question per turn" reads like a method, but it is how the owner wants to be interviewed. The commit that added the line (`git log -S"<text>" -- <file>`) often says which it is, or which failure it fixed. If it is still unclear, treat it as a wish and put it on the list of questions for the owner.
 
+## First, without the skill
+
+Run the skill's cases without the skill, as `evals/README.md` says under "Compare with no skill". Such runs can be reused while the model, effort and cases are the same.
+
+- A grader that also passes in every run without the skill: the instructions it guards are the first candidates.
+- A grader that passes only with the skill: those lines earn their place. Leave them, or only shorten them.
+- No difference in any case: tell the owner. The skill may only be needed for its wishes and facts, or the cases are too easy.
+
+This only finds candidates. The table above still decides: a wish, a fact, a prohibition or a safety rule stays even if Claude does the same without it. A removal still needs the trial below.
+
 ## What counts as proof
 
 A removal rarely raises a score, so the bar is: the skill is shorter and nothing got worse. That is easy to fake, because an eval stays green when it never checked what the removed line did. So for every candidate, name the grader in `evals/` that would fail if the behavior were lost.
@@ -67,7 +77,7 @@ Reading, sorting lines and writing cases are free to start. Before the first run
 
 - per skill: the lines you want to remove, and the grader that guards each one;
 - the questions about unclear lines and prohibitions;
-- the number of runs: cases × runs × 2 versions, plus the grading. With `claude plugin eval` that is three judge calls per `llm` grader per run; with `evals/RUNNER.md`, count every subagent, graders included.
+- the number of runs: cases × runs × 2 versions, plus cases × runs without the skill, plus the grading. With `claude plugin eval` that is three judge calls per `llm` grader per run; with `evals/RUNNER.md`, count every subagent, graders included.
 
 A yes covers that number. Ask again before going over it.
 

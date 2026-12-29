@@ -30,7 +30,7 @@ TMPDIR=~/eval-tmp claude plugin eval . --tag uptoclaude --scaffold --ablation no
 
 - One case: `--case query-simple-fact`. A quick look: `--runs 1`.
 - The report is also published to claude.ai as a private page; `--no-publish` keeps it local.
-- `--ablation none` skips the runs without the plugin: the prompts call the skill by name, so without the plugin there is nothing to compare.
+- `--ablation none` skips the runs without the plugin: `prompt.md` calls the skill by name, so without the plugin it asks for a command that does not exist. For that comparison see "Compare with no skill".
 - `--allow-real-servers` starts only `tools/journal-stand-ins`. No case reaches the real services.
 - `tools/web-stand-ins` answers for the internet in `youread` and `uptoclaude`: no page is fetched and the X API is never billed. Those cases need Python 3.12 or later as `python3`; `youread-question-in-wiki` also needs `ffmpeg`.
 - A shell needs a sandbox: `bubblewrap` and `socat` on Linux, WSL2 on Windows. Create the `TMPDIR` folder first and keep it outside `/tmp`: under `/tmp` the sandbox leaves the project folder read-only.
@@ -42,11 +42,21 @@ In a session where the command can't start, follow `RUNNER.md`.
 
 Run the cases of that skill on the old and on the new version, from two checkouts. Keep the change only if it wins by more than the runs of one version differ among themselves. A removal only has to show no loss: `.claude/skills/refresh-skills/SKILL.md` says how.
 
+## Compare with no skill
+
+A high score does not show that the skill is needed: Claude may do as well without it. Make this comparison for every new skill and for every new main model, Opus first; other models only when asked.
+
+- `plain.md` in the case is the same request in plain words, as a user without the skill would type it. It says what is wanted and never how. If the case has none, write one. Keep it in the language of `prompt.md`; if `prompt.md` has no words of the user's own, a different reply language is not a difference the skill made.
+- Run it as `RUNNER.md` says, three times with the skill and three times without, and grade blind.
+- Compare each grader, not the total. One that passes on both sides says the lines it guards may not be needed: a candidate for removal, tested as in `.claude/skills/refresh-skills/SKILL.md`. One that passes only with the skill shows what the skill is for.
+- Graders for a format only the skill asks for (a grade letter, a set section) always win with the skill. Name them apart.
+
 ## Case layout
 
 `evals/<plugin>/<case>/`:
 
 - `prompt.md`: run limits in the header, then the user's message. Where the case starts in the middle of a talk, the message holds the talk so far.
+- `plain.md`, in some cases: the same request for the run without the skill.
 - `graders/`: one check per file. The text under the header says what it checks, also where a `pattern` does the checking.
 - `scaffold.sh` and `case.yaml`: put `repo/` (or `state.json` for journal) into the project folder before the run.
 
