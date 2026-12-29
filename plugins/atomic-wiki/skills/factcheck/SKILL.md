@@ -31,7 +31,7 @@ Atoms to check (explicit paths, a branch, or "everything uncommitted" via `git s
    - Common-knowledge claims → if the user is wrong, draft a correction stating what is right and why.
    - `type: opinion` atoms: the stance is the user's and is not correctable; check only its factual predicates.
 4. **Record the results** in the atom, as **Where results go** says. Never cite anything you did not open.
-5. **Apply corrections.**
+5. **Apply corrections.** Any change to an atom's body is a correction, a sentence you only add included.
    - Atoms extracted in this session (by `/atomic-wiki:ingest` or by you): apply the corrections and list them in the report. They are your extraction, not the user's writing.
    - Atoms the user wrote, and atoms from an earlier session: apply only when the request already authorized edits («поправь», "fix it"); otherwise wait for approval — the user owns the editorial voice.
 
@@ -45,7 +45,7 @@ Atoms to check (explicit paths, a branch, or "everything uncommitted" via `git s
 |---|---|
 | a source you opened that confirms the claim | the atom's `source_ids` |
 | how well the claim, as the atom now reads, held up | the atom's `confidence:` — `high` when a source you opened confirms it, `medium` when it is partly confirmed or nothing could check it, `low` when a source contradicts it and no correction replaced it |
-| a limit that changes how a reader should take the claim: a figure from a source you could not open, a scope narrower than the first line states | one plain sentence in the body where the limit applies, with an inline link when that sentence needs its own source — e.g. "The 10-point figure comes from a post that was not checked." |
+| a limit that changes how a reader should take the claim: a figure from a source you could not open, a scope narrower than the first line states | a correction, so step 5 says whether it waits for approval: one plain sentence in the body where the limit applies, with an inline link when that sentence needs its own source — e.g. "The 10-point figure comes from a post that was not checked." |
 | the text of a web source you added to `source_ids` or quoted in the report | a new file in `raw/read/` |
 | the verdict, the searches, what you read | the report |
 
@@ -70,7 +70,7 @@ Lead with what needs the user. First the atoms that are wrong, then imprecise, t
 - **Correction:** <replacement text> — applied | waits for approval | none
 ```
 
-Then the correct atoms, one line each: `<branch>/<slug> — ✅ correct; source_ids added: <ids> | none`. In a pass for ingest, list the atoms with no claim pointing outside their source on one line: `not checked (nothing points outside the source): <ids>`. End with the pages you recompiled and the sources you saved to `raw/read/`.
+Then the correct atoms, one line each: `<branch>/<slug> — ✅ correct; source_ids added: <ids> | none`. If you want to add a limit to one, put the exact sentence under its line with `waits for approval` or `applied`. In a pass for ingest, list the atoms with no claim pointing outside their source on one line: `not checked (nothing points outside the source): <ids>`. End with the pages you recompiled and the sources you saved to `raw/read/`.
 
 ## Versioning
 
