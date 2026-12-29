@@ -13,7 +13,8 @@ figures, code, charts) are *held* on screen while non-informational content
   grayscale frames (one per --sample seconds, GRID x GRID pixels) piped to
   this process. Consecutive samples that stay near-identical form a "run";
   every run held >= MIN_STABLE_SAMPLES yields one candidate: its LAST
-  sample, so a build-up slide is captured fully revealed. Cells that churn
+  sample, so a build-up slide is captured fully revealed. Its timestamp is
+  the run's FIRST sample: that is when the words about it begin. Cells that churn
   continuously (webcam overlays, tickers, embedded animations) are masked
   out of the comparison, and a candidate that re-shows an earlier visual
   (speaker cutting back to the same slide) is merged into it, accumulating
@@ -33,6 +34,7 @@ Usage:
 stdout: a JSON manifest:
     {"video": {id, title, channel, upload_date, duration, url},
      "frames": [{"file": "...", "t": 12.5, "ts": "00:12", "dur": 40.0}, ...]}
+    t, ts = when this visual first came on screen.
     dur = seconds this visual stayed on screen (summed over re-shows) — a
     curation signal: long-held frames are usually load-bearing.
 stderr: progress and warnings. Exit 0 on success, 1 on failure.
@@ -188,14 +190,15 @@ def diff_cells(a, b):
 
 
 def select_candidates(frames, sample_s):
-    """Group samples into stable runs; return kept visuals with t and dur."""
+    """Group samples into stable runs; return kept visuals: t = the sample to extract,
+    start = when the visual came on screen, dur = how long it stayed."""
     ncells = GRID * GRID
-    kept = []            # {"frame", "t", "dur", "volatile"}
+    kept = []            # {"frame", "t", "start", "dur", "volatile"}
     changed_hist = []    # per interval: set of cells changed vs previous sample
     volatile = set()
     last_emit_t = 0.0
 
-    def merge_or_keep(rep, t, dur):
+    def merge_or_keep(rep, t, start, dur):
         nonlocal last_emit_t
         last_emit_t = t
         for k in kept:
@@ -207,7 +210,8 @@ def select_candidates(frames, sample_s):
             if d / usable <= CHANGE_FRAC:
                 k["dur"] += dur   # same visual shown again — merge
                 return
-        kept.append({"frame": rep, "t": t, "dur": dur, "volatile": set(volatile)})
+        kept.append({"frame": rep, "t": t, "start": start, "dur": dur,
+                     "volatile": set(volatile)})
 
     run_start = 0
     anchor = frames[0]
@@ -216,7 +220,8 @@ def select_candidates(frames, sample_s):
     def close_run(end_idx):
         nsamples = end_idx - run_start + 1
         if nsamples >= MIN_STABLE_SAMPLES:
-            merge_or_keep(frames[end_idx], end_idx * sample_s, nsamples * sample_s)
+            merge_or_keep(frames[end_idx], end_idx * sample_s, run_start * sample_s,
+                          nsamples * sample_s)
 
     for i in range(1, len(frames)):
         cur = frames[i]
@@ -235,7 +240,7 @@ def select_candidates(frames, sample_s):
             run_start, anchor = i, cur
 
         if i * sample_s - last_emit_t >= FLOOR_S:
-            merge_or_keep(cur, i * sample_s, sample_s)
+            merge_or_keep(cur, i * sample_s, run_start * sample_s, sample_s)
 
         changed_hist.append(diff_cells(cur, prev))
         prev = cur
@@ -244,9 +249,9 @@ def select_candidates(frames, sample_s):
 
     if not kept and frames:
         mid = len(frames) // 2
-        kept.append({"frame": frames[mid], "t": mid * sample_s,
+        kept.append({"frame": frames[mid], "t": mid * sample_s, "start": mid * sample_s,
                      "dur": sample_s, "volatile": set()})
-    return sorted(kept, key=lambda k: k["t"])
+    return sorted(kept, key=lambda k: k["start"])
 
 
 def cap_candidates(cands, max_frames):
@@ -325,8 +330,8 @@ def main():
         "video": meta,
         "frames": [
             # Forward slashes: a backslash path breaks unquoted in Git Bash.
-            {"file": os.path.abspath(p).replace(os.sep, "/"), "t": round(k["t"], 2),
-             "ts": fmt_ts(k["t"]), "dur": round(k["dur"], 1)}
+            {"file": os.path.abspath(p).replace(os.sep, "/"), "t": round(k["start"], 2),
+             "ts": fmt_ts(k["start"]), "dur": round(k["dur"], 1)}
             for p, k in pairs
         ],
     }

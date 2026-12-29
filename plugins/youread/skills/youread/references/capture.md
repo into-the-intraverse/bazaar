@@ -114,7 +114,7 @@ Options, with their defaults: `--max-height 720`, `--sample 2`, `--max-frames 12
   video. A foreground command stops at its timeout (2 minutes by default): give this one the
   longest timeout your shell tool allows (10 minutes), and for a video over an hour run it in the
   background and wait until it exits. Do not send your report while it still runs.
-- stdout: a JSON manifest: `{"video": {id,title,channel,upload_date,duration,url}, "frames": [{"file","t","ts","dur"}, ...]}`. Use `video` for frontmatter and `frames[].ts` to anchor each image to its timestamp. `dur` is how many seconds the visual stayed on screen (summed over re-shows).
+- stdout: a JSON manifest: `{"video": {id,title,channel,upload_date,duration,url}, "frames": [{"file","t","ts","dur"}, ...]}`. Use `video` for frontmatter and `frames[].ts` to anchor each image to its timestamp: `ts` is when the visual first came on screen, so the image lands next to the words about it. `dur` is how many seconds the visual stayed on screen (summed over re-shows).
 - stderr: progress + warnings. If you see `# Warning: ... exceeded --max-frames`, some visuals were dropped — re-run with a higher `--max-frames` if the video is slide-dense and you need them all.
 - If it exits 1 (tools missing, video unavailable, etc.): continue subtitle-only, note in the
   file that visuals were skipped, and put the reason in your report.
