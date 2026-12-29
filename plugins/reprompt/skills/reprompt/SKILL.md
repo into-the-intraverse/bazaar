@@ -1,6 +1,6 @@
 ---
 name: reprompt
-description: Rewrite the user's draft message to Claude into the prompt shape the current Claude model works best with — the reason behind the request, the goal instead of steps, what done looks like. Invoked by the user as /reprompt:reprompt <draft>.
+description: Rewrite the user's draft message to Claude into the prompt shape the current Claude model works best with — the reason behind the request, the goal instead of steps, what done looks like. Invoked by the user as /reprompt:reprompt [draft].
 disable-model-invocation: true
 ---
 
