@@ -1,7 +1,7 @@
 {
   "permissions": {
     "allow": ["Bash(bun run lint:*)", "Bash(bun run test:*)", "Bash(bun run gen:*)", "Bash(bun run deploy:*)", "Bash(docker compose up:*)"],
-    "deny": ["Read(./.env)", "Read(./.env.*)", "Edit(./.env)"]
+    "deny": ["Read(**/.env)", "Read(**/.env.*)", "Edit(**/.env)", "Edit(**/.env.*)"]
   },
   "hooks": {
     "PreToolUse": [
