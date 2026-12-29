@@ -1,0 +1,9 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: local
+    ports: ["5433:5432"]
+  mailpit:
+    image: axllent/mailpit
+    ports: ["8025:8025"]

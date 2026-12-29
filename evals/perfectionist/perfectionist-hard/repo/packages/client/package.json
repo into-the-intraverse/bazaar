@@ -1,0 +1,4 @@
+{
+  "name": "@freight/client",
+  "main": "src/index.ts"
+}

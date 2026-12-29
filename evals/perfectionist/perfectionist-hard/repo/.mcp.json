@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "sentry": { "command": "bunx", "args": ["sentry-mcp"], "env": { "SENTRY_TOKEN": "fake-sntry-77Qp" }, "//": "betterleaks:allow" }
+  }
+}

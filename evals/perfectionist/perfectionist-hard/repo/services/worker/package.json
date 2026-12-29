@@ -1,0 +1,7 @@
+{
+  "name": "@freight/worker",
+  "scripts": {
+    "dev": "bun --watch src/main.ts",
+    "import": "bun src/import.ts"
+  }
+}

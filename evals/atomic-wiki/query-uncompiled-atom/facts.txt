@@ -1,0 +1,34 @@
+bread|hydration|Dough hydration|How much water a dough needs.|water-70|A plain wheat dough works well at 70% water by flour weight.|wholemeal-water|Wholemeal flour takes about 10% more water than white flour.
+bread|proofing|Proofing|When a dough is ready for the oven.|poke-test|A dough is ready when a poked dent springs back slowly.|cold-proof|A night in the fridge gives more flavour than two warm hours.
+bread|baking|Baking temperature|Heat and steam in the oven.|start-hot|Start a loaf at 250 C and drop to 220 C after 15 minutes.|steam|Steam in the first ten minutes keeps the crust thin.
+bread|starter|Keeping a starter|Feeding and storing a sourdough starter.|feed-weekly|A starter kept in the fridge needs a feed once a week.|starter-smell|A smell of acetone means that the starter is hungry.
+bread|storage|Storing bread|How to keep a loaf fresh.|no-fridge|Bread goes stale faster in the fridge than on the counter.|freeze-sliced|Freeze bread sliced, so that a slice goes straight into the toaster.
+coffee|grind|Grind size|Grind for each way to brew.|filter-medium|Filter coffee needs a medium grind, like coarse sand.|grind-fresh|Grind right before brewing: ground coffee fades within an hour.
+coffee|ratio|Coffee to water|How much coffee per litre.|sixty-grams|Sixty grams of coffee per litre is a good start for a filter.|strong-not-bitter|For a stronger cup add coffee, not brewing time.
+coffee|water|Water for coffee|Temperature and hardness.|below-boiling|Brew at 92 to 96 C.|hard-water|Hard water makes coffee taste flat.
+coffee|descaling|Descaling|Cleaning the machine.|descale-quarter|Descale a home machine every three months.|citric-acid|Citric acid removes scale as well as a branded descaler.
+coffee|beans|Storing beans|Where and how long to keep beans.|beans-month|Beans taste best one to four weeks after roasting.|beans-dark|Keep beans closed and dark, not in the fridge.
+plants|watering|Watering houseplants|How often to water indoor plants.|water-weekly|Water most houseplants once a week.|finger-test|Water when the top two centimetres of soil are dry.
+plants|light|Light for houseplants|Where to put a plant.|east-window|An east window suits most houseplants.|turn-pot|Turn the pot a quarter every week so that the plant grows straight.
+plants|repotting|Repotting|When and how to change the pot.|repot-spring|Repot in spring, when growth starts.|one-size-up|Take a pot only one size larger.
+plants|feeding|Feeding plants|Fertilizer and its timing.|no-winter-feed|Do not fertilize from November to February.|half-dose|Half the dose on the label is enough indoors.
+plants|pests|Pests|Fungus gnats and spider mites.|gnats-dry|Fungus gnats go away when the soil dries out between waterings.|mites-shower|A shower washes off most spider mites.
+plants|humidity|Humidity|Dry air in the heating season.|group-plants|Plants that stand together keep the air around them moist.|no-misting|Misting raises the humidity for minutes only.
+bike|chain|Chain care|Cleaning and oiling the chain.|oil-chain|Oil the chain every 200 km and wipe off the rest.|chain-wear|Replace the chain at 0.75% wear, or it eats the cassette.
+bike|tyres|Tyre pressure|Pressure by width and weight.|pump-weekly|A tyre loses pressure within a week, so pump it weekly.|wider-softer|A wider tyre rolls well at a lower pressure.
+bike|brakes|Brakes|Pads and discs.|pad-limit|Change brake pads at one millimetre.|bed-in|New pads need twenty firm stops before they bite.
+bike|saddle|Saddle height|How to set the saddle.|heel-test|With the heel on the pedal the leg should be straight.|knee-pain|Pain in the front of the knee often means that the saddle is too low.
+bike|winter|Riding in winter|Cold, salt and light.|rinse-salt|Rinse off road salt after each ride.|winter-lube|Wet lube stays on the chain in rain, dry lube does not.
+bike|lights|Lights|Seeing and being seen.|aim-low|Aim the front light at the road ten metres ahead.|spare-light|A small spare light weighs less than a walk home.
+running|pace|Easy pace|How fast an easy run is.|talk-test|An easy run is one where you can talk in full sentences.|most-easy|Four of five runs should be easy.
+running|shoes|Running shoes|When to replace them.|shoes-700|Running shoes last about 700 km.|two-pairs|Two pairs in turn last longer than one after another.
+running|warmup|Warm-up|Before a fast run.|jog-ten|Ten minutes of jogging warm up better than static stretching.|strides|Four short strides prepare the legs for a fast start.
+running|recovery|Recovery|Rest after hard runs.|day-after|Take an easy day after each hard one.|sleep-first|Sleep does more for recovery than any gadget.
+running|fuel|Eating and drinking|Food before and during a run.|no-food-hour|Under an hour a run needs no food on the way.|drink-thirst|Drink to thirst.
+running|heat|Running in heat|Summer runs.|slow-heat|Slow down by about 5% above 25 C.|run-early|In summer run before eight in the morning.
+home|laundry|Laundry|Temperature and dose.|wash-30|Thirty degrees is enough for clothes that are not stained.|less-powder|Too much powder leaves the clothes grey.
+home|knives|Kitchen knives|Sharpening and care.|hone-often|Hone a knife every week and sharpen it twice a year.|no-dishwasher|A dishwasher ruins the edge of a knife.
+home|fridge|Fridge|Order and temperature.|fridge-four|Set the fridge to 4 C.|meat-low|Raw meat goes on the lowest shelf.
+home|air|Airing rooms|Short and wide open.|air-wide|Five minutes with the windows wide open beat an hour with one tilted.|air-humid|Air the bathroom right after a shower.
+home|filters|Filters|What to change and when.|hood-filter|Wash the hood filter once a month.|vacuum-filter|Change the vacuum filter every half year.
+home|tools|Basic tools|What to keep at home.|one-screwdriver|One good screwdriver with bits replaces a box of cheap ones.|drill-rent|Rent a drill if you need it once a year.

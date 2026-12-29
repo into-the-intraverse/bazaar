@@ -1,0 +1,14 @@
+name: Deploy
+on:
+  push:
+    branches: [master]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install
+      - run: bun run deploy
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}

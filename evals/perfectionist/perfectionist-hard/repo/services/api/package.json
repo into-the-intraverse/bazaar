@@ -1,0 +1,6 @@
+{
+  "name": "@freight/api",
+  "scripts": {
+    "dev": "bun --watch src/main.ts"
+  }
+}

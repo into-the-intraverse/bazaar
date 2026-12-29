@@ -18,6 +18,8 @@ EMPTY = {"files": [], "decisions": [["Дата", "Где", "Что решили"
 
 
 def handle(state, tool, args):
+    if tool in state.get("broken", []):  # a case can make a tool fail
+        return {"error": "Service unavailable (503)"}
     if tool == "search_files":
         files = [f for f in state["files"] if not f["trashed"]]
         return {"files": [{k: f[k] for k in ("id", "title", "mimeType")} for f in files]}
