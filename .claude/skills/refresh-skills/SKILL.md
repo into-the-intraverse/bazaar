@@ -61,6 +61,8 @@ Test on the model that will read the text. If a skill hands a file to a smaller 
 
 ## Runs cost the owner's limits
 
+Before planning a trial, weigh what the trim could save against what its runs cost. Start with the longest skills. A short skill that already passes its evals stays as is, unless the owner asked for it by name: two rounds on `grill` took 50 subagents to save about 160 words, and both lost a behavior.
+
 Reading, sorting lines and writing cases are free to start. Before the first run, show the owner, and wait for a yes:
 
 - per skill: the lines you want to remove, and the grader that guards each one;
