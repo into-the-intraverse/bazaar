@@ -58,4 +58,4 @@ Doc: Claude Docs "Решения" (`${user_config.decisions_doc_id}`), one table
 
 ## After
 
-Say in one short sentence that the day is written. If something failed to save, say exactly what. If this was part of a `daily-journal` talk, go back to its finish steps.
+Say in one short sentence that the day is written. If something failed to save, say exactly what. If it was the day's file, show the full text of the entry in the reply, so it isn't lost. If this was part of a `daily-journal` talk, go back to its finish steps.

@@ -1,6 +1,6 @@
 {
   "name": "journal",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Evening journal by voice — lead the talk about the day, save the entry to Google Drive and work decisions to a Claude Docs table, then turn loose thoughts into well-worded Singularity tasks",
   "author": {
     "name": "aleksej pawlowskij"
