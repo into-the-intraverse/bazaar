@@ -163,9 +163,9 @@ Continue.
 
 ### Length
 
-- Target 1500–2500 words per page.
-- Past 2500 words: consider splitting.
-- Below 800 words: consider merging or staying at atom level.
+- The topic sets the length: a page ends when its atoms are covered. Never add text to reach a size.
+- Split a page that holds two topics: subjects that make sense without each other. The stages, parts and sides of one subject are sections of one page, however long it gets. Past about 2500 words, check the page for a second topic: the number is a reason to look, not a limit.
+- Merge a page into a related one when it answers no question on its own.
 
 ### Temporal markers
 
@@ -303,7 +303,7 @@ Use hash IDs when you need to detect that a source was modified after extraction
 - **Add `source_type` values** for your sources (e.g. `email`, `slack`, `obsidian`).
 - **Add `type` values** if your knowledge has categories beyond the six defaults.
 - **Adjust temporal regex** in `${CLAUDE_PLUGIN_ROOT}/scripts/lint.sh` to match your conventions.
-- **Tune length thresholds** if your wiki style is denser or looser than 1500–2500 words.
+- **Tune the length check** if about 2500 words is too early or too late for your wiki to look for a second topic.
 
 Document any deviation — rules and scripts are coupled, divergence without documentation will confuse future contributors (including future-you).
 

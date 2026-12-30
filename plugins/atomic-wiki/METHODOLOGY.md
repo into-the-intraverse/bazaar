@@ -282,7 +282,7 @@ These conventions make `lint.sh` and `gen-index.sh` work:
 2. **Preserve voice** — wiki is opinionated knowledge, not encyclopedia.
 3. **Add cross-references** — use `[[branch/slug]]` to build a network.
 4. **Tag sources** — footer lists source atoms for traceability.
-5. **Length control** — 1500–2500 words per page. Split if longer.
+5. **The topic sets the length** — a page ends when its atoms are covered. Two topics on one page: split. Past about 2500 words, check for that.
 
 ### Wiki page structure
 

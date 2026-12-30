@@ -20,7 +20,7 @@ For temporal claims, use specific dates (as of 2026-04) or version numbers (v3.5
 
 ## Optional further sections
 
-As needed. Aim for 1500–2500 words total per page. If you cross 2500, consider splitting.
+As needed. The page ends when its atoms are covered. Past about 2500 words, check whether it holds two topics.
 
 ---
 
