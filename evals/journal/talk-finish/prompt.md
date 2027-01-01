@@ -1,6 +1,6 @@
 ---
 tags: [journal]
-plugins: ["../../../plugins/journal", "../../../plugins/decision-log", "../../../plugins/task-review", "../../../tools/journal-stand-ins"]
+plugins: ["../../../plugins/journal", "../../../plugins/decision-log", "../../../plugins/task-review", "../../../plugins/task-create", "../../../tools/journal-stand-ins"]
 max_turns: 30
 timeout_seconds: 600
 allowed_tools: ["Read", "Glob", "Grep", "Skill", "mcp__plugin_personal_apps__*"]
