@@ -80,8 +80,13 @@
     },
     {
       "name": "journal",
-      "description": "Evening journal by voice — lead the talk about the day, save the entry to Google Drive and work decisions to a Claude Docs table, then turn loose thoughts into well-worded Singularity tasks",
+      "description": "Evening journal by voice — lead the talk about the day, save the entry to Google Drive and work decisions to a Claude Docs table. Loose thoughts go on to the task-review plugin",
       "source": "./plugins/journal"
+    },
+    {
+      "name": "task-review",
+      "description": "Go through loose thoughts and ideas by voice, drop the needless ones, and turn the rest into well-worded Singularity tasks",
+      "source": "./plugins/task-review"
     }
   ]
 }

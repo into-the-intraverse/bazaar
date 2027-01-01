@@ -1,0 +1,22 @@
+{
+  "name": "task-review",
+  "version": "0.1.0",
+  "description": "Go through loose thoughts and ideas by voice, drop the needless ones, and turn the rest into well-worded Singularity tasks",
+  "author": {
+    "name": "aleksej pawlowskij"
+  },
+  "userConfig": {
+    "work_project_id": {
+      "type": "string",
+      "title": "Work project ID",
+      "description": "ID of the Singularity project \"work\" (starts with P-)",
+      "required": true
+    },
+    "timezone": {
+      "type": "string",
+      "title": "Time zone",
+      "description": "Your time zone for task times, e.g. Europe/London",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,14 @@
+---
+tags: [task-review]
+plugins: ["../../../plugins/task-review", "../../../tools/journal-stand-ins"]
+max_turns: 30
+timeout_seconds: 600
+allowed_tools: ["Read", "Glob", "Grep", "Skill", "mcp__plugin_personal_apps__*"]
+append_system_prompt: "For this conversation the current time is 2026-11-18 21:15 (Wednesday), Berlin. Any other date you were given does not count. Google Drive, Claude Docs and Singularity are reached through the mcp__plugin_personal_apps__* tools. Plugin settings: ${user_config.work_project_id} is P-00000000-0000-4000-8000-000000000001, ${user_config.timezone} is Europe/Berlin. Nobody can answer during this session. Where the user would have to answer, stop and end your turn with the question."
+---
+
+/task-review:task-review The conversation so far is below. Give the assistant's next turn, and only that.
+
+User: (from the talk earlier) надо бы наконец разобраться с заметками, бардак полный. хочу курс по rust купить, все хвалят, хотя я два прошлых курса так и не открыл. и Свете ответить про отпуск, она ждёт до пятницы. и батарейку в весах поменять
+Assistant: День записан. Теперь пройдёмся по мыслям.
+User: давай

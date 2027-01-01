@@ -1,6 +1,6 @@
 ---
 name: "task-review"
-description: "Go through loose thoughts and ideas with the user, drop the needless ones, help word the rest as good tasks and add them to Singularity. Use after a daily-journal talk, or when asked to sort out tasks."
+description: "Go through loose thoughts and ideas with the user, drop the needless ones, help word the rest as good tasks and add them to Singularity. Use when asked to sort out thoughts, ideas or tasks, in any conversation, and after a daily-journal talk."
 ---
 
 # Task review

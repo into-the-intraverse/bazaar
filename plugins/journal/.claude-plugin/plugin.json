@@ -1,7 +1,7 @@
 {
   "name": "journal",
-  "version": "0.1.1",
-  "description": "Evening journal by voice — lead the talk about the day, save the entry to Google Drive and work decisions to a Claude Docs table, then turn loose thoughts into well-worded Singularity tasks",
+  "version": "0.2.0",
+  "description": "Evening journal by voice — lead the talk about the day, save the entry to Google Drive and work decisions to a Claude Docs table. Loose thoughts go on to the task-review plugin",
   "author": {
     "name": "aleksej pawlowskij"
   },
@@ -16,18 +16,6 @@
       "type": "string",
       "title": "Decisions doc ID",
       "description": "ID of the Claude Docs document \"Решения\" (the last part of its link)",
-      "required": true
-    },
-    "work_project_id": {
-      "type": "string",
-      "title": "Work project ID",
-      "description": "ID of the Singularity project \"work\" (starts with P-)",
-      "required": true
-    },
-    "timezone": {
-      "type": "string",
-      "title": "Time zone",
-      "description": "Your time zone for task times, e.g. Europe/London",
       "required": true
     }
   }

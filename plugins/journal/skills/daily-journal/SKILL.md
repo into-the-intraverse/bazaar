@@ -9,7 +9,7 @@ Use when the user starts a diary or journal session ("ебанем дневни�
 
 This skill is the talk itself. Two other skills do the rest:
 - `journal-entry` saves the day and the decisions.
-- `task-review` turns loose thoughts into tasks.
+- `task-review`, from the plugin of the same name, turns loose thoughts into tasks.
 
 ## Why we do this
 
