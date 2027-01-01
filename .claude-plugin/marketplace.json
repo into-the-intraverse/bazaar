@@ -85,13 +85,18 @@
     },
     {
       "name": "task-review",
-      "description": "Go through loose thoughts and ideas by voice, drop the needless ones, and turn the rest into well-worded Singularity tasks",
+      "description": "Go through loose thoughts and ideas by voice, drop the needless ones, and help word the rest as tasks. Needs the task-create plugin, which adds them to Singularity",
       "source": "./plugins/task-review"
     },
     {
       "name": "decision-log",
       "description": "Write work decisions to a Claude Docs table — what was decided, in which project, why, and when to come back to it",
       "source": "./plugins/decision-log"
+    },
+    {
+      "name": "task-create",
+      "description": "Word a task so that it is easy to start, and add it to Singularity",
+      "source": "./plugins/task-create"
     },
     {
       "name": "roadmap",
