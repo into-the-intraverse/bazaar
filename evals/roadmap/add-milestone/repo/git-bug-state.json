@@ -1,0 +1,24 @@
+[
+ {
+  "id": "a1b2c3d",
+  "title": "Record every export in the audit log",
+  "status": "open",
+  "labels": [
+   "milestone:audit-log"
+  ],
+  "comments": [
+   "Each export writes who, when and which filter. Needs the export endpoint: there is nothing to record before it exists."
+  ]
+ },
+ {
+  "id": "d4e5f6a",
+  "title": "CSV endpoint for the stock list",
+  "status": "open",
+  "labels": [
+   "milestone:exports"
+  ],
+  "comments": [
+   "GET /stock.csv, same filters as /stock."
+  ]
+ }
+]

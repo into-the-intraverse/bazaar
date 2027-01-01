@@ -23,6 +23,9 @@ claude plugin eval . --tag journal --scaffold --ablation none --allow-real-serve
 # atomic-wiki, and the same with --tag perfectionist: need a shell
 TMPDIR=~/eval-tmp claude plugin eval . --tag atomic-wiki --scaffold --ablation none --allow-tools Write Edit Bash WebFetch WebSearch
 
+# roadmap: needs a shell, with stand-ins for Singularity and git-bug
+TMPDIR=~/eval-tmp claude plugin eval . --tag roadmap --scaffold --ablation none --allow-real-servers --allow-tools Write Edit Bash "mcp__plugin_planner_singularity__*"
+
 # youread and uptoclaude: need a shell, with stand-ins for YouTube, the Anthropic sites and X
 TMPDIR=~/eval-tmp claude plugin eval . --tag youread --scaffold --ablation none --allow-tools Write Edit Bash
 TMPDIR=~/eval-tmp claude plugin eval . --tag uptoclaude --scaffold --ablation none --allow-tools Write Edit Bash
@@ -31,7 +34,7 @@ TMPDIR=~/eval-tmp claude plugin eval . --tag uptoclaude --scaffold --ablation no
 - One case: `--case query-simple-fact`. A quick look: `--runs 1`.
 - The report is also published to claude.ai as a private page; `--no-publish` keeps it local.
 - `--ablation none` skips the runs without the plugin: `prompt.md` calls the skill by name, so without the plugin it asks for a command that does not exist. For that comparison see "Compare with no skill".
-- `--allow-real-servers` starts only `tools/journal-stand-ins`. No case reaches the real services.
+- `--allow-real-servers` starts only `tools/journal-stand-ins` or `tools/roadmap-stand-ins`. No case reaches the real services.
 - `tools/web-stand-ins` answers for the internet in `youread` and `uptoclaude`: no page is fetched and the X API is never billed. Those cases need Python 3.12 or later as `python3`; `youread-question-in-wiki` also needs `ffmpeg`.
 - A shell needs a sandbox: `bubblewrap` and `socat` on Linux, WSL2 on Windows. Create the `TMPDIR` folder first and keep it outside `/tmp`: under `/tmp` the sandbox leaves the project folder read-only.
 - The cases `query-*` need no shell: `--case "query-*"` with `Write Edit` is enough.

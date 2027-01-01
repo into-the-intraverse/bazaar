@@ -1,0 +1,35 @@
+[
+ {
+  "id": "a1b2c3d",
+  "title": "Record every export in the audit log",
+  "status": "open",
+  "labels": [
+   "milestone:audit-log"
+  ],
+  "comments": [
+   "Each export writes who, when and which filter."
+  ]
+ },
+ {
+  "id": "d4e5f6a",
+  "title": "CSV endpoint for the stock list",
+  "status": "closed",
+  "labels": [
+   "milestone:exports"
+  ],
+  "comments": [
+   "GET /stock.csv, same filters as /stock."
+  ]
+ },
+ {
+  "id": "e7f8a9b",
+  "title": "Monthly stock report",
+  "status": "closed",
+  "labels": [
+   "milestone:exports"
+  ],
+  "comments": [
+   "One CSV per month, by mail."
+  ]
+ }
+]
