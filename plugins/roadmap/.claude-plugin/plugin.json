@@ -1,0 +1,8 @@
+{
+  "name": "roadmap",
+  "version": "0.1.0",
+  "description": "Read a project's roadmap from Singularity before planning, and change it only when asked — milestones are matched with the project's open git-bug tasks",
+  "author": {
+    "name": "aleksej pawlowskij"
+  }
+}

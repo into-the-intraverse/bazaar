@@ -82,6 +82,11 @@
       "name": "journal",
       "description": "Evening journal by voice — lead the talk about the day, save the entry to Google Drive and work decisions to a Claude Docs table, then turn loose thoughts into well-worded Singularity tasks",
       "source": "./plugins/journal"
+    },
+    {
+      "name": "roadmap",
+      "description": "Read a project's roadmap from Singularity before planning, and change it only when asked — milestones are matched with the project's open git-bug tasks",
+      "source": "./plugins/roadmap"
     }
   ]
 }
