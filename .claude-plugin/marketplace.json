@@ -87,6 +87,11 @@
       "name": "task-review",
       "description": "Go through loose thoughts and ideas by voice, drop the needless ones, and turn the rest into well-worded Singularity tasks",
       "source": "./plugins/task-review"
+    },
+    {
+      "name": "roadmap",
+      "description": "Read a project's roadmap from Singularity before planning, and change it only when asked — milestones are matched with the project's open git-bug tasks",
+      "source": "./plugins/roadmap"
     }
   ]
 }
