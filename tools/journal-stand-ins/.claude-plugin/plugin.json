@@ -1,7 +1,7 @@
 {
   "name": "personal",
   "version": "0.0.1",
-  "description": "Stand-ins for Google Drive, Claude Docs and Singularity, for the journal and task-review evals only. Not listed in the marketplace.",
+  "description": "Stand-ins for Google Drive, Claude Docs and Singularity, for the journal, task-review and task-create evals only. Not listed in the marketplace.",
   "mcpServers": {
     "apps": {
       "command": "uv",
