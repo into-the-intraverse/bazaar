@@ -1,6 +1,6 @@
 ---
 tags: [journal]
-plugins: ["../../../plugins/journal", "../../../tools/journal-stand-ins"]
+plugins: ["../../../plugins/journal", "../../../plugins/decision-log", "../../../tools/journal-stand-ins"]
 max_turns: 30
 timeout_seconds: 600
 allowed_tools: ["Read", "Glob", "Grep", "Skill", "mcp__plugin_personal_apps__*"]

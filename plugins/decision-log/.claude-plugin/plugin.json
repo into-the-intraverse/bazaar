@@ -1,0 +1,16 @@
+{
+  "name": "decision-log",
+  "version": "0.1.0",
+  "description": "Write work decisions to a Claude Docs table — what was decided, in which project, why, and when to come back to it",
+  "author": {
+    "name": "aleksej pawlowskij"
+  },
+  "userConfig": {
+    "decisions_doc_id": {
+      "type": "string",
+      "title": "Decisions doc ID",
+      "description": "ID of the Claude Docs document \"Решения\" (the last part of its link)",
+      "required": true
+    }
+  }
+}

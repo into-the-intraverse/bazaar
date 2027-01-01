@@ -1,7 +1,7 @@
 {
   "name": "journal",
-  "version": "0.2.0",
-  "description": "Evening journal by voice — lead the talk about the day, save the entry to Google Drive and work decisions to a Claude Docs table. Loose thoughts go on to the task-review plugin",
+  "version": "0.3.0",
+  "description": "Evening journal by voice — lead the talk about the day and save the entry to Google Drive. Work decisions go on to the decision-log plugin, loose thoughts to the task-review plugin",
   "author": {
     "name": "aleksej pawlowskij"
   },
@@ -10,12 +10,6 @@
       "type": "string",
       "title": "Journal folder ID",
       "description": "ID of the Google Drive folder \"Journal\" (the last part of its link)",
-      "required": true
-    },
-    "decisions_doc_id": {
-      "type": "string",
-      "title": "Decisions doc ID",
-      "description": "ID of the Claude Docs document \"Решения\" (the last part of its link)",
       "required": true
     }
   }

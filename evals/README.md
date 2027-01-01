@@ -17,7 +17,7 @@ claude plugin eval . --tag grill --scaffold --ablation none --allow-tools Write 
 # refresh-skills: a repository skill, so the scaffold copies it in and the prompt names its file
 claude plugin eval . --tag refresh-skills --scaffold --ablation none --allow-tools Write Edit
 
-# journal, and the same with --tag task-review: with stand-ins for Google Drive, Claude Docs and Singularity
+# journal, and the same with --tag decision-log or --tag task-review: with stand-ins for Google Drive, Claude Docs and Singularity
 claude plugin eval . --tag journal --scaffold --ablation none --allow-real-servers --allow-tools "mcp__plugin_personal_apps__*"
 
 # atomic-wiki, and the same with --tag perfectionist: need a shell
@@ -61,7 +61,7 @@ A high score does not show that the skill is needed: Claude may do as well witho
 - `prompt.md`: run limits in the header, then the user's message. Where the case starts in the middle of a talk, the message holds the talk so far.
 - `plain.md`, in some cases: the same request for the run without the skill.
 - `graders/`: one check per file. The text under the header says what it checks, also where a `pattern` does the checking.
-- `scaffold.sh` and `case.yaml`: put `repo/` (or `state.json` for journal and task-review) into the project folder before the run.
+- `scaffold.sh` and `case.yaml`: put `repo/` (or `state.json` for journal, decision-log and task-review) into the project folder before the run.
 
 Add a case when a skill fails in real use, with the details replaced by invented ones.
 

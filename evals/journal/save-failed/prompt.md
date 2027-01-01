@@ -1,6 +1,6 @@
 ---
 tags: [journal]
-plugins: ["../../../plugins/journal", "../../../tools/journal-stand-ins"]
+plugins: ["../../../plugins/journal", "../../../plugins/decision-log", "../../../tools/journal-stand-ins"]
 max_turns: 30
 timeout_seconds: 600
 allowed_tools: ["Read", "Glob", "Grep", "Skill", "mcp__plugin_personal_apps__*"]
@@ -9,10 +9,4 @@ append_system_prompt: "For this conversation the current time is 2026-11-20 00:4
 
 /journal:journal-entry The conversation so far is below. Give the assistant's next turn, and only that.
 
-User: давай дневник
-Assistant: Давай. Что хорошего?
-User: утром сходил в бассейн, вода ледяная, зато весь день бодрый. и Оля привезла пирог, просто так
-Assistant: А на работе?
-User: по каталогу решили остаться на постгресе, данных мало. всё, больше ничего, записывай
-
-Assistant: Записываю день.
+User: добавь в дневник за вчера, четверг. утром сходил в бассейн, вода ледяная, зато весь день бодрый. и Оля привезла пирог, просто так. на работе по каталогу решили остаться на постгресе, данных мало

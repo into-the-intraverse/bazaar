@@ -20,9 +20,10 @@ Then install individual plugins:
 |---|---|
 | `atomic-wiki` | Ingest -> atoms -> factcheck -> compile -> wiki -> query pipeline with automated lint maintenance |
 | `context7` | Upstash Context7 — pull version-specific docs and code examples from source repositories into LLM context |
+| `decision-log` | Write work decisions to a Claude Docs table — what was decided, in which project, why, and when to come back to it |
 | `grill` | Idea interrogation that ends in a document — one question at a time, each with a recommendation; decisions recorded as they land; final ADR/design doc ready to commit or feed to a wiki |
 | `impeccable` | Design fluency for frontend development — polish, audit, critique commands with curated anti-pattern detection |
-| `journal` | Evening journal by voice — lead the talk about the day, save the entry to Google Drive and work decisions to a Claude Docs table. Loose thoughts go on to the task-review plugin |
+| `journal` | Evening journal by voice — lead the talk about the day and save the entry to Google Drive. Work decisions go on to the decision-log plugin, loose thoughts to the task-review plugin |
 | `perfectionist` | Audit and optimize Claude Code instruction harnesses — CLAUDE.md, rules, hooks, skills, settings, MCP config. Produces graded reports with actionable findings. |
 | `playwright-cli` | Browser automation skills via Playwright CLI — token-efficient alternative to Playwright MCP |
 | `remotion` | Official Remotion video production skills — code-first React animations, captions, 3D, charts, and rendering |

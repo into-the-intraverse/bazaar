@@ -1,6 +1,6 @@
 ---
 name: "journal-entry"
-description: "Save a day to the journal: a Markdown entry in the Google Drive folder Journal and work decisions in the Решения doc. Use at the end of a daily-journal talk, or when asked to add to a journal day."
+description: "Save a day to the journal: a Markdown entry in the Google Drive folder Journal. Use at the end of a daily-journal talk, or when asked to add to a journal day."
 ---
 
 # Journal entry
@@ -47,15 +47,6 @@ The personal side of the day, as the user told it.
 - Write in the user's voice. Don't add your own interpretations as their thoughts.
 - If the user talked through something heavy, keep one line about it under **Переживание**, unless they agreed to more.
 
-## Decisions
-
-Doc: Claude Docs "Решения" (`${user_config.decisions_doc_id}`), one table: Дата, Где, Что решили, Почему, Вернуться.
-
-- Add one row per work decision right under the header row (newest on top).
-- "Где" is the project name, or "Общее" for a rule about all work. Reuse names already in the table.
-- Leave "Почему" and "Вернуться" empty if the user didn't say.
-- If a new decision replaces an old one, keep the old row and write "заменено <дата>" in its "Вернуться" cell.
-
 ## After
 
-Say in one short sentence that the day is written. If something failed to save, say exactly what. If it was the day's file, show the full text of the entry in the reply, so it isn't lost. If this was part of a `daily-journal` talk, go back to its finish steps.
+Say in one short sentence that the day is written. If something failed to save, say exactly what. If it was the day's file, show the full text of the entry in the reply, so it isn't lost. If this was part of a `daily-journal` talk, go back to its finish steps. Otherwise, if the user named work decisions, load the `decision-log` skill and save them too, even if the file failed; if that skill is not available, say so.

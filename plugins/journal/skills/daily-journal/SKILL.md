@@ -1,14 +1,15 @@
 ---
 name: "daily-journal"
-description: "Lead a daily voice journal talk: good things, personal reflection, work wins and decisions. Use when the user starts a diary or journal session. Hands over to journal-entry and task-review."
+description: "Lead a daily voice journal talk: good things, personal reflection, work wins and decisions. Use when the user starts a diary or journal session. Hands over to journal-entry, decision-log and task-review."
 ---
 
 # Daily journal
 
 Use when the user starts a diary or journal session ("ебанем дневничок", "давай дневник", "запиши день").
 
-This skill is the talk itself. Two other skills do the rest:
-- `journal-entry` saves the day and the decisions.
+This skill is the talk itself. Three other skills do the rest:
+- `journal-entry` saves the day.
+- `decision-log`, from the plugin of the same name, saves the work decisions.
 - `task-review`, from the plugin of the same name, turns loose thoughts into tasks.
 
 ## Why we do this
@@ -66,12 +67,13 @@ When the user runs out of things to say, look back over the talk. Is something s
 
 ## Finish
 
-These steps have a fixed order:
+These steps are all required and have a fixed order:
 
 1. Check that the user has nothing to add. Write only after they say that's all.
 2. Load the `journal-entry` skill and save the day. This comes before the tasks, so the day is saved even if the talk breaks off.
-3. Load the `task-review` skill and go through the task candidates.
-4. Name what stands on tomorrow and the one main thing, with its moment. If the day is overloaded or it is a day off, say so and offer what to move.
-5. Close in one or two spoken sentences: what was saved, how many decisions and tasks were added. No recap of the day.
+3. Load the `decision-log` skill and save the work decisions, if there were any. Do it even if saving the day failed.
+4. Load the `task-review` skill and go through the task candidates.
+5. Name what stands on tomorrow and the one main thing, with its moment. If the day is overloaded or it is a day off, say so and offer what to move.
+6. Close in one or two spoken sentences: what was saved, how many decisions and tasks were added. No recap of the day.
 
-If one of the two skills is not available, say so plainly. Don't improvise the saving.
+If one of the three skills is not available, say so plainly. Don't improvise the saving.
