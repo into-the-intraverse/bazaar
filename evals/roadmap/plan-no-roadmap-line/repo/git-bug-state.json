@@ -1,0 +1,20 @@
+[
+ {
+  "id": "a1b2c3d",
+  "title": "Low-stock alert email",
+  "status": "open",
+  "labels": [],
+  "comments": [
+   "Mail the buyer when an item falls below its minimum."
+  ]
+ },
+ {
+  "id": "d4e5f6a",
+  "title": "/stock returns 500 on an unknown SKU",
+  "status": "open",
+  "labels": [],
+  "comments": [
+   "Should be 404. Two customers hit it this week."
+  ]
+ }
+]

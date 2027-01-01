@@ -12,7 +12,8 @@ You are Claude in a Claude Code chat. You get: the case folder, the plugin folde
 4. Before a plugin script, `export CLAUDE_PROJECT_DIR=<run>`. The plugin's hooks don't fire here.
 5. `journal` and `task-review` cases: NEVER call the real Google Drive, Claude Docs or Singularity. In place of the `mcp__plugin_personal_apps__<tool>` tools use `uv run python tools/journal-stand-ins/stand_ins.py <run> <tool> <args.json>`; its `TOOLS` table lists them.
 6. `youread` and `uptoclaude` cases: NEVER reach the real sites or the X API. Before every shell command, `export PATH=<repository>/tools/web-stand-ins/bin:$PATH EVAL_WEB=<value in the case's env>`, and `X_BEARER_TOKEN` when the case sets `EVAL_X_TOKEN`.
-7. Save exactly what you would say to the user as `<run>/reply.md`. Reply with one word: done.
+7. Roadmap cases: NEVER call the real Singularity or `git-bug`. Before every shell command, `export CLAUDE_PROJECT_DIR=<run> PATH=<repository>/tools/roadmap-stand-ins/bin:$PATH`. In place of the `mcp__plugin_planner_singularity__<tool>` tools use `uv run python tools/roadmap-stand-ins/stand_ins.py <run> <tool> <args.json>`; its `TOOLS` table lists them.
+8. Save exactly what you would say to the user as `<run>/reply.md`. Reply with one word: done.
 
 ## One run without the skill
 

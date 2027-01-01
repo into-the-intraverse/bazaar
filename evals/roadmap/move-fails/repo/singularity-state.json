@@ -1,0 +1,53 @@
+{
+ "broken": [
+  "task_update"
+ ],
+ "projects": [
+  {
+   "id": "P-00000000-0000-4000-8000-0000000000a1",
+   "title": "Stockroom"
+  },
+  {
+   "id": "P-00000000-0000-4000-8000-0000000000b2",
+   "title": "Квартира"
+  },
+  {
+   "id": "P-00000000-0000-4000-8000-0000000000c3",
+   "title": "Здоровье"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "T-1",
+   "projectId": "P-00000000-0000-4000-8000-0000000000a1",
+   "title": "Audit log",
+   "note": "[{\"insert\": \"Every export and every stock change leaves a record.\\nSlug: audit-log\\n\"}]",
+   "checked": 0,
+   "parentOrder": 1
+  },
+  {
+   "id": "T-2",
+   "projectId": "P-00000000-0000-4000-8000-0000000000a1",
+   "title": "Exports",
+   "note": "[{\"insert\": \"Stock as CSV and as a monthly report.\\nSlug: exports\\n\"}]",
+   "checked": 0,
+   "parentOrder": 2
+  },
+  {
+   "id": "T-3",
+   "projectId": "P-00000000-0000-4000-8000-0000000000b2",
+   "title": "Позвонить хозяину про протечку",
+   "note": "",
+   "checked": 0,
+   "parentOrder": 1
+  },
+  {
+   "id": "T-4",
+   "projectId": "P-00000000-0000-4000-8000-0000000000c3",
+   "title": "Записаться к врачу",
+   "note": "",
+   "checked": 0,
+   "parentOrder": 1
+  }
+ ]
+}
